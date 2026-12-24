@@ -1,0 +1,2696 @@
+{
+  "audit": [
+    {
+      "metric": "logical_tables",
+      "value": "119"
+    },
+    {
+      "metric": "partitions",
+      "value": "65"
+    },
+    {
+      "metric": "existing_views_before",
+      "value": "5"
+    },
+    {
+      "metric": "existing_matviews",
+      "value": "1"
+    },
+    {
+      "metric": "analytics_schema_tables",
+      "value": "10"
+    },
+    {
+      "metric": "total_est_rows",
+      "value": "921836"
+    }
+  ],
+  "kpis": {
+    "candidates": "100000",
+    "users": "200",
+    "organisations": "50",
+    "jobs": "10000",
+    "applications": "500000",
+    "gigs": "50",
+    "active_subscriptions": "20",
+    "consultancies": "15",
+    "audit_events": "122",
+    "wallet_pool": "85985.00",
+    "notifications": "50000",
+    "total_views": "13"
+  },
+  "recruitment": {
+    "total_apps": "500000",
+    "reached_shortlist": "333334",
+    "reached_interview": "250000",
+    "reached_offer": "166666",
+    "hired": "83333",
+    "rejected": "83333",
+    "app_to_interview_pct": "50.00",
+    "interview_to_hire_pct": "33.33",
+    "overall_hire_rate_pct": "16.67",
+    "avg_time_to_hire_days": "46.0"
+  },
+  "financial": {
+    "total_transactions": "240",
+    "paid_count": "191",
+    "failed_count": "20",
+    "pending_count": "17",
+    "refunded_count": "12",
+    "total_revenue": "5154755.66",
+    "subscription_revenue": "3097425.66",
+    "recharge_revenue": "2057330.00",
+    "total_refunds": "295585.28",
+    "avg_transaction_value": "26988.25",
+    "failure_rate_pct": "8.33",
+    "refund_rate_pct": "5.00"
+  },
+  "gig": {
+    "total_gigs": "50",
+    "active_gigs": "50",
+    "total_workers": "30",
+    "available_workers": "30",
+    "total_gig_apps": "25",
+    "completed_assignments": "25",
+    "avg_gig_value": "27750.00",
+    "total_reconciled_payouts": "567500.00",
+    "avg_gig_rating": "4.45"
+  },
+  "subscriptions": [
+    {
+      "plan_code": "ENTERPRISE_A",
+      "monthly_equiv_price": "99999.00",
+      "active_count": "6",
+      "expired_count": "5",
+      "cancelled_count": "1",
+      "plan_revenue_booked": "599994.00"
+    },
+    {
+      "plan_code": "GROWTH_Q",
+      "monthly_equiv_price": "19999.00",
+      "active_count": "7",
+      "expired_count": "5",
+      "cancelled_count": "2",
+      "plan_revenue_booked": "139993.00"
+    },
+    {
+      "plan_code": "STARTER_M",
+      "monthly_equiv_price": "4999.00",
+      "active_count": "7",
+      "expired_count": "6",
+      "cancelled_count": "1",
+      "plan_revenue_booked": "34993.00"
+    }
+  ],
+  "departments": [
+    {
+      "department": "Customer Success",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "417"
+    },
+    {
+      "department": "Data & AI",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "417"
+    },
+    {
+      "department": "Engineering",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "416"
+    },
+    {
+      "department": "Finance",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "417"
+    },
+    {
+      "department": "Human Resources",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "416"
+    },
+    {
+      "department": "Operations",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "416"
+    },
+    {
+      "department": "Product",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "417"
+    },
+    {
+      "department": "Sales & Growth",
+      "job_count": "1250",
+      "total_positions": "3750",
+      "consultant_open_count": "417"
+    }
+  ],
+  "recruiters": [
+    {
+      "recruiter_user_id": "1",
+      "full_name": "Aarav Sharma #1",
+      "organisation_name": "Northbridge Client 1",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "2",
+      "full_name": "Priya Nair #2",
+      "organisation_name": "Northbridge Client 2",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "3",
+      "full_name": "आरव वर्मा #3",
+      "organisation_name": "Northbridge Client 3",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "4",
+      "full_name": "தமிழ் செல்வி #4",
+      "organisation_name": "Northbridge Client 4",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "5",
+      "full_name": "Mohammed Ali #5",
+      "organisation_name": "Northbridge Client 5",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "6",
+      "full_name": "田中 太郎 #6",
+      "organisation_name": "Northbridge Client 6",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "7",
+      "full_name": "Elena Rossi #7",
+      "organisation_name": "Northbridge Client 7",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "8",
+      "full_name": "Vikram Patel #8",
+      "organisation_name": "Northbridge Client 8",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "9",
+      "full_name": "Aarav Sharma #9",
+      "organisation_name": "Northbridge Client 9",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "10",
+      "full_name": "Priya Nair #10",
+      "organisation_name": "Northbridge Client 10",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "11",
+      "full_name": "आरव वर्मा #11",
+      "organisation_name": "Northbridge Client 11",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "12",
+      "full_name": "தமிழ் செல்வி #12",
+      "organisation_name": "Northbridge Client 12",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "13",
+      "full_name": "Mohammed Ali #13",
+      "organisation_name": "Northbridge Client 13",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "14",
+      "full_name": "田中 太郎 #14",
+      "organisation_name": "Northbridge Client 14",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "15",
+      "full_name": "Elena Rossi #15",
+      "organisation_name": "Northbridge Client 15",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "16",
+      "full_name": "Vikram Patel #16",
+      "organisation_name": "Northbridge Client 16",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "17",
+      "full_name": "Aarav Sharma #17",
+      "organisation_name": "Northbridge Client 17",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "18",
+      "full_name": "Priya Nair #18",
+      "organisation_name": "Northbridge Client 18",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "19",
+      "full_name": "आरव वर्मा #19",
+      "organisation_name": "Northbridge Client 19",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    },
+    {
+      "recruiter_user_id": "20",
+      "full_name": "தமிழ் செல்வி #20",
+      "organisation_name": "Northbridge Client 20",
+      "managed_jobs": "200",
+      "sourcing_links": "4"
+    }
+  ],
+  "security_logins": [
+    {
+      "outcome_code": "success",
+      "attempt_count": "403",
+      "share_pct": "80.12"
+    },
+    {
+      "outcome_code": "invalid_credentials",
+      "attempt_count": "50",
+      "share_pct": "9.94"
+    },
+    {
+      "outcome_code": "account_locked",
+      "attempt_count": "28",
+      "share_pct": "5.57"
+    },
+    {
+      "outcome_code": "device_limit_exceeded",
+      "attempt_count": "22",
+      "share_pct": "4.37"
+    }
+  ],
+  "candidate_quality": [
+    {
+      "quality_band": "85-100 (Platinum)",
+      "candidate_count": "27593",
+      "avg_experience_years": "9.0"
+    },
+    {
+      "quality_band": "70-84 (Gold)",
+      "candidate_count": "27085",
+      "avg_experience_years": "9.1"
+    },
+    {
+      "quality_band": "55-69 (Silver)",
+      "candidate_count": "27272",
+      "avg_experience_years": "9.0"
+    },
+    {
+      "quality_band": "0-54 (Needs Enrichment)",
+      "candidate_count": "18050",
+      "avg_experience_years": "9.0"
+    }
+  ],
+  "monthly_funnel": [
+    {
+      "period": "2026-01",
+      "submitted": "44309",
+      "shortlisted": "29540",
+      "interviews": "22155",
+      "offers": "14770",
+      "hires": "7385"
+    },
+    {
+      "period": "2026-02",
+      "submitted": "40320",
+      "shortlisted": "26880",
+      "interviews": "20160",
+      "offers": "13440",
+      "hires": "6720"
+    },
+    {
+      "period": "2026-03",
+      "submitted": "44640",
+      "shortlisted": "29760",
+      "interviews": "22320",
+      "offers": "14880",
+      "hires": "7440"
+    },
+    {
+      "period": "2026-04",
+      "submitted": "43200",
+      "shortlisted": "28800",
+      "interviews": "21600",
+      "offers": "14400",
+      "hires": "7200"
+    },
+    {
+      "period": "2026-05",
+      "submitted": "44640",
+      "shortlisted": "29760",
+      "interviews": "22320",
+      "offers": "14880",
+      "hires": "7440"
+    },
+    {
+      "period": "2026-06",
+      "submitted": "43200",
+      "shortlisted": "28800",
+      "interviews": "21600",
+      "offers": "14400",
+      "hires": "7200"
+    },
+    {
+      "period": "2026-07",
+      "submitted": "44640",
+      "shortlisted": "29760",
+      "interviews": "22320",
+      "offers": "14880",
+      "hires": "7440"
+    },
+    {
+      "period": "2026-08",
+      "submitted": "44640",
+      "shortlisted": "29760",
+      "interviews": "22320",
+      "offers": "14880",
+      "hires": "7440"
+    },
+    {
+      "period": "2026-09",
+      "submitted": "43200",
+      "shortlisted": "28800",
+      "interviews": "21600",
+      "offers": "14400",
+      "hires": "7200"
+    },
+    {
+      "period": "2026-10",
+      "submitted": "44640",
+      "shortlisted": "29760",
+      "interviews": "22320",
+      "offers": "14880",
+      "hires": "7440"
+    },
+    {
+      "period": "2026-11",
+      "submitted": "43200",
+      "shortlisted": "28800",
+      "interviews": "21600",
+      "offers": "14400",
+      "hires": "7200"
+    },
+    {
+      "period": "2026-12",
+      "submitted": "19371",
+      "shortlisted": "12914",
+      "interviews": "9685",
+      "offers": "6456",
+      "hires": "3228"
+    }
+  ],
+  "monthly_revenue": [
+    {
+      "period": "2026-01",
+      "revenue": "582324.10",
+      "sub_rev": "289094.10",
+      "wallet_rev": "293230.00",
+      "tx_count": "30"
+    },
+    {
+      "period": "2026-02",
+      "revenue": "487921.74",
+      "sub_rev": "318591.74",
+      "wallet_rev": "169330.00",
+      "tx_count": "22"
+    },
+    {
+      "period": "2026-03",
+      "revenue": "474352.92",
+      "sub_rev": "294992.92",
+      "wallet_rev": "179360.00",
+      "tx_count": "21"
+    },
+    {
+      "period": "2026-04",
+      "revenue": "332752.92",
+      "sub_rev": "182892.92",
+      "wallet_rev": "149860.00",
+      "tx_count": "20"
+    },
+    {
+      "period": "2026-05",
+      "revenue": "486744.10",
+      "sub_rev": "271394.10",
+      "wallet_rev": "215350.00",
+      "tx_count": "21"
+    },
+    {
+      "period": "2026-06",
+      "revenue": "536305.28",
+      "sub_rev": "359895.28",
+      "wallet_rev": "176410.00",
+      "tx_count": "20"
+    },
+    {
+      "period": "2026-07",
+      "revenue": "448392.92",
+      "sub_rev": "294992.92",
+      "wallet_rev": "153400.00",
+      "tx_count": "20"
+    },
+    {
+      "period": "2026-08",
+      "revenue": "389984.10",
+      "sub_rev": "176994.10",
+      "wallet_rev": "212990.00",
+      "tx_count": "21"
+    },
+    {
+      "period": "2026-09",
+      "revenue": "463732.92",
+      "sub_rev": "294992.92",
+      "wallet_rev": "168740.00",
+      "tx_count": "20"
+    },
+    {
+      "period": "2026-10",
+      "revenue": "445444.10",
+      "sub_rev": "289094.10",
+      "wallet_rev": "156350.00",
+      "tx_count": "21"
+    },
+    {
+      "period": "2026-11",
+      "revenue": "463731.74",
+      "sub_rev": "318591.74",
+      "wallet_rev": "145140.00",
+      "tx_count": "20"
+    },
+    {
+      "period": "2026-12",
+      "revenue": "43068.82",
+      "sub_rev": "5898.82",
+      "wallet_rev": "37170.00",
+      "tx_count": "4"
+    }
+  ],
+  "cat_funnel": [
+    {
+      "job_category_code": "apprentice_hiring",
+      "total_apps": "62500",
+      "hired": "20834",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "campus_fresher",
+      "total_apps": "62500",
+      "hired": "0",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "consultant_marketplace",
+      "total_apps": "62500",
+      "hired": "20833",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "general_staffing",
+      "total_apps": "62500",
+      "hired": "0",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "gig_project",
+      "total_apps": "62500",
+      "hired": "20833",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "managed_remote_workforce",
+      "total_apps": "62500",
+      "hired": "0",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "permanent_full_time",
+      "total_apps": "62500",
+      "hired": "0",
+      "jobs": "1250"
+    },
+    {
+      "job_category_code": "professional_staffing",
+      "total_apps": "62500",
+      "hired": "20833",
+      "jobs": "1250"
+    }
+  ],
+  "geo": [
+    {
+      "city_name": "Bengaluru",
+      "country_code": "IN",
+      "candidates": "14286",
+      "jobs": "1429"
+    },
+    {
+      "city_name": "Mumbai",
+      "country_code": "IN",
+      "candidates": "14286",
+      "jobs": "1429"
+    },
+    {
+      "city_name": "Pune",
+      "country_code": "IN",
+      "candidates": "14286",
+      "jobs": "1429"
+    },
+    {
+      "city_name": "Chennai",
+      "country_code": "IN",
+      "candidates": "14286",
+      "jobs": "1429"
+    },
+    {
+      "city_name": "Hyderabad",
+      "country_code": "IN",
+      "candidates": "14286",
+      "jobs": "1428"
+    },
+    {
+      "city_name": "San Jose",
+      "country_code": "US",
+      "candidates": "14285",
+      "jobs": "1428"
+    },
+    {
+      "city_name": "London",
+      "country_code": "GB",
+      "candidates": "14285",
+      "jobs": "1428"
+    }
+  ],
+  "org_hiring": [
+    {
+      "id": "15",
+      "organisation_name": "Northbridge Client 15",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "Bengaluru"
+    },
+    {
+      "id": "17",
+      "organisation_name": "Northbridge Client 17",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "Pune"
+    },
+    {
+      "id": "35",
+      "organisation_name": "Northbridge Client 35",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "London"
+    },
+    {
+      "id": "39",
+      "organisation_name": "Northbridge Client 39",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "Chennai"
+    },
+    {
+      "id": "37",
+      "organisation_name": "Northbridge Client 37",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "Mumbai"
+    },
+    {
+      "id": "41",
+      "organisation_name": "Northbridge Client 41",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "San Jose"
+    },
+    {
+      "id": "11",
+      "organisation_name": "Northbridge Client 11",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "Chennai"
+    },
+    {
+      "id": "13",
+      "organisation_name": "Northbridge Client 13",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3334",
+      "city_name": "San Jose"
+    },
+    {
+      "id": "25",
+      "organisation_name": "Northbridge Client 25",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Chennai"
+    },
+    {
+      "id": "43",
+      "organisation_name": "Northbridge Client 43",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Bengaluru"
+    },
+    {
+      "id": "45",
+      "organisation_name": "Northbridge Client 45",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Pune"
+    },
+    {
+      "id": "47",
+      "organisation_name": "Northbridge Client 47",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Hyderabad"
+    },
+    {
+      "id": "49",
+      "organisation_name": "Northbridge Client 49",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "London"
+    },
+    {
+      "id": "31",
+      "organisation_name": "Northbridge Client 31",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Pune"
+    },
+    {
+      "id": "27",
+      "organisation_name": "Northbridge Client 27",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "San Jose"
+    },
+    {
+      "id": "33",
+      "organisation_name": "Northbridge Client 33",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Hyderabad"
+    },
+    {
+      "id": "1",
+      "organisation_name": "Northbridge Client 1",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Bengaluru"
+    },
+    {
+      "id": "29",
+      "organisation_name": "Northbridge Client 29",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Bengaluru"
+    },
+    {
+      "id": "3",
+      "organisation_name": "Northbridge Client 3",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Pune"
+    },
+    {
+      "id": "5",
+      "organisation_name": "Northbridge Client 5",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Hyderabad"
+    },
+    {
+      "id": "7",
+      "organisation_name": "Northbridge Client 7",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "London"
+    },
+    {
+      "id": "9",
+      "organisation_name": "Northbridge Client 9",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Mumbai"
+    },
+    {
+      "id": "19",
+      "organisation_name": "Northbridge Client 19",
+      "industry_name": "Information Technology & Software",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Hyderabad"
+    },
+    {
+      "id": "21",
+      "organisation_name": "Northbridge Client 21",
+      "industry_name": "Logistics & Supply Chain",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "London"
+    },
+    {
+      "id": "23",
+      "organisation_name": "Northbridge Client 23",
+      "industry_name": "Healthcare & Pharma",
+      "jobs": "200",
+      "applications": "10000",
+      "hires": "3333",
+      "city_name": "Mumbai"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "full_name": "Aarav Sharma #1",
+      "email": "user1@talentra.example.com",
+      "status": "active",
+      "roles": "super_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "2",
+      "full_name": "Priya Nair #2",
+      "email": "user2@talentra.example.com",
+      "status": "active",
+      "roles": "admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "3",
+      "full_name": "आरव वर्मा #3",
+      "email": "user3@talentra.example.com",
+      "status": "active",
+      "roles": "admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "4",
+      "full_name": "தமிழ் செல்வி #4",
+      "email": "user4@talentra.example.com",
+      "status": "active",
+      "roles": "admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "5",
+      "full_name": "Mohammed Ali #5",
+      "email": "user5@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "6",
+      "full_name": "田中 太郎 #6",
+      "email": "user6@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "7",
+      "full_name": "Elena Rossi #7",
+      "email": "user7@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "8",
+      "full_name": "Vikram Patel #8",
+      "email": "user8@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "9",
+      "full_name": "Aarav Sharma #9",
+      "email": "user9@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "10",
+      "full_name": "Priya Nair #10",
+      "email": "user10@talentra.example.com",
+      "status": "active",
+      "roles": "account_admin",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "11",
+      "full_name": "आरव वर्मा #11",
+      "email": "user11@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "12",
+      "full_name": "தமிழ் செல்வி #12",
+      "email": "user12@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "13",
+      "full_name": "Mohammed Ali #13",
+      "email": "user13@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "14",
+      "full_name": "田中 太郎 #14",
+      "email": "user14@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "15",
+      "full_name": "Elena Rossi #15",
+      "email": "user15@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "16",
+      "full_name": "Vikram Patel #16",
+      "email": "user16@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "17",
+      "full_name": "Aarav Sharma #17",
+      "email": "user17@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "18",
+      "full_name": "Priya Nair #18",
+      "email": "user18@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "19",
+      "full_name": "आरव वर्मा #19",
+      "email": "user19@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "20",
+      "full_name": "தமிழ் செல்வி #20",
+      "email": "user20@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "21",
+      "full_name": "Mohammed Ali #21",
+      "email": "user21@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "22",
+      "full_name": "田中 太郎 #22",
+      "email": "user22@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "23",
+      "full_name": "Elena Rossi #23",
+      "email": "user23@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "24",
+      "full_name": "Vikram Patel #24",
+      "email": "user24@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "25",
+      "full_name": "Aarav Sharma #25",
+      "email": "user25@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "26",
+      "full_name": "Priya Nair #26",
+      "email": "user26@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "27",
+      "full_name": "आरव वर्मा #27",
+      "email": "user27@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "28",
+      "full_name": "தமிழ் செல்வி #28",
+      "email": "user28@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "29",
+      "full_name": "Mohammed Ali #29",
+      "email": "user29@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "30",
+      "full_name": "田中 太郎 #30",
+      "email": "user30@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "31",
+      "full_name": "Elena Rossi #31",
+      "email": "user31@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "32",
+      "full_name": "Vikram Patel #32",
+      "email": "user32@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "33",
+      "full_name": "Aarav Sharma #33",
+      "email": "user33@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "34",
+      "full_name": "Priya Nair #34",
+      "email": "user34@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "35",
+      "full_name": "आरव वर्मा #35",
+      "email": "user35@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "36",
+      "full_name": "தமிழ் செல்வி #36",
+      "email": "user36@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "37",
+      "full_name": "Mohammed Ali #37",
+      "email": "user37@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "38",
+      "full_name": "田中 太郎 #38",
+      "email": "user38@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "39",
+      "full_name": "Elena Rossi #39",
+      "email": "user39@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "40",
+      "full_name": "Vikram Patel #40",
+      "email": "user40@talentra.example.com",
+      "status": "active",
+      "roles": "recruiter",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "41",
+      "full_name": "Aarav Sharma #41",
+      "email": "user41@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "42",
+      "full_name": "Priya Nair #42",
+      "email": "user42@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "43",
+      "full_name": "आरव वर्मा #43",
+      "email": "user43@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "44",
+      "full_name": "தமிழ் செல்வி #44",
+      "email": "user44@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "45",
+      "full_name": "Mohammed Ali #45",
+      "email": "user45@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "46",
+      "full_name": "田中 太郎 #46",
+      "email": "user46@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "47",
+      "full_name": "Elena Rossi #47",
+      "email": "user47@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "48",
+      "full_name": "Vikram Patel #48",
+      "email": "user48@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "49",
+      "full_name": "Aarav Sharma #49",
+      "email": "user49@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "50",
+      "full_name": "Priya Nair #50",
+      "email": "user50@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "51",
+      "full_name": "आरव वर्मा #51",
+      "email": "user51@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "52",
+      "full_name": "தமிழ் செல்வி #52",
+      "email": "user52@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "53",
+      "full_name": "Mohammed Ali #53",
+      "email": "user53@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "54",
+      "full_name": "田中 太郎 #54",
+      "email": "user54@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "55",
+      "full_name": "Elena Rossi #55",
+      "email": "user55@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "56",
+      "full_name": "Vikram Patel #56",
+      "email": "user56@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "57",
+      "full_name": "Aarav Sharma #57",
+      "email": "user57@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "58",
+      "full_name": "Priya Nair #58",
+      "email": "user58@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "59",
+      "full_name": "आरव वर्मा #59",
+      "email": "user59@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "60",
+      "full_name": "தமிழ் செல்வி #60",
+      "email": "user60@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "61",
+      "full_name": "Mohammed Ali #61",
+      "email": "user61@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "62",
+      "full_name": "田中 太郎 #62",
+      "email": "user62@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "63",
+      "full_name": "Elena Rossi #63",
+      "email": "user63@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "64",
+      "full_name": "Vikram Patel #64",
+      "email": "user64@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "65",
+      "full_name": "Aarav Sharma #65",
+      "email": "user65@talentra.example.com",
+      "status": "active",
+      "roles": "employer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "66",
+      "full_name": "Priya Nair #66",
+      "email": "user66@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "67",
+      "full_name": "आरव वर्मा #67",
+      "email": "user67@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "68",
+      "full_name": "தமிழ் செல்வி #68",
+      "email": "user68@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "69",
+      "full_name": "Mohammed Ali #69",
+      "email": "user69@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "70",
+      "full_name": "田中 太郎 #70",
+      "email": "user70@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "71",
+      "full_name": "Elena Rossi #71",
+      "email": "user71@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "72",
+      "full_name": "Vikram Patel #72",
+      "email": "user72@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "73",
+      "full_name": "Aarav Sharma #73",
+      "email": "user73@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "74",
+      "full_name": "Priya Nair #74",
+      "email": "user74@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "75",
+      "full_name": "आरव वर्मा #75",
+      "email": "user75@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "76",
+      "full_name": "தமிழ் செல்வி #76",
+      "email": "user76@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "77",
+      "full_name": "Mohammed Ali #77",
+      "email": "user77@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "78",
+      "full_name": "田中 太郎 #78",
+      "email": "user78@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "79",
+      "full_name": "Elena Rossi #79",
+      "email": "user79@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "80",
+      "full_name": "Vikram Patel #80",
+      "email": "user80@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "81",
+      "full_name": "Aarav Sharma #81",
+      "email": "user81@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "82",
+      "full_name": "Priya Nair #82",
+      "email": "user82@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "83",
+      "full_name": "आरव वर्मा #83",
+      "email": "user83@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "84",
+      "full_name": "தமிழ் செல்வி #84",
+      "email": "user84@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "85",
+      "full_name": "Mohammed Ali #85",
+      "email": "user85@talentra.example.com",
+      "status": "active",
+      "roles": "consultant",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "86",
+      "full_name": "田中 太郎 #86",
+      "email": "user86@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "87",
+      "full_name": "Elena Rossi #87",
+      "email": "user87@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "88",
+      "full_name": "Vikram Patel #88",
+      "email": "user88@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "89",
+      "full_name": "Aarav Sharma #89",
+      "email": "user89@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "90",
+      "full_name": "Priya Nair #90",
+      "email": "user90@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "91",
+      "full_name": "आरव वर्मा #91",
+      "email": "user91@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "92",
+      "full_name": "தமிழ் செல்வி #92",
+      "email": "user92@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "93",
+      "full_name": "Mohammed Ali #93",
+      "email": "user93@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "94",
+      "full_name": "田中 太郎 #94",
+      "email": "user94@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "95",
+      "full_name": "Elena Rossi #95",
+      "email": "user95@talentra.example.com",
+      "status": "active",
+      "roles": "placement_officer",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "96",
+      "full_name": "Vikram Patel #96",
+      "email": "user96@talentra.example.com",
+      "status": "active",
+      "roles": "candidate",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "97",
+      "full_name": "Aarav Sharma #97",
+      "email": "user97@talentra.example.com",
+      "status": "active",
+      "roles": "candidate",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "98",
+      "full_name": "Priya Nair #98",
+      "email": "user98@talentra.example.com",
+      "status": "active",
+      "roles": "candidate",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "99",
+      "full_name": "आरव वर्मा #99",
+      "email": "user99@talentra.example.com",
+      "status": "active",
+      "roles": "candidate",
+      "last_login": "22/12/2026 11:37"
+    },
+    {
+      "id": "100",
+      "full_name": "தமிழ் செல்வி #100",
+      "email": "user100@talentra.example.com",
+      "status": "active",
+      "roles": "candidate",
+      "last_login": "22/12/2026 11:37"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": "94",
+      "occurred_at": "31/10/2026 21:30:00",
+      "actor_user_id": "13",
+      "role_code": "recruiter",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "93",
+      "occurred_at": "31/10/2026 13:30:00",
+      "actor_user_id": "12",
+      "role_code": "admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "92",
+      "occurred_at": "31/10/2026 05:30:00",
+      "actor_user_id": "11",
+      "role_code": "super_admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "91",
+      "occurred_at": "30/10/2026 21:30:00",
+      "actor_user_id": "10",
+      "role_code": "consultant",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "90",
+      "occurred_at": "30/10/2026 13:30:00",
+      "actor_user_id": "9",
+      "role_code": "account_admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "89",
+      "occurred_at": "30/10/2026 05:30:00",
+      "actor_user_id": "8",
+      "role_code": "recruiter",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "88",
+      "occurred_at": "29/10/2026 21:30:00",
+      "actor_user_id": "7",
+      "role_code": "admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "87",
+      "occurred_at": "29/10/2026 13:30:00",
+      "actor_user_id": "6",
+      "role_code": "super_admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "86",
+      "occurred_at": "29/10/2026 05:30:00",
+      "actor_user_id": "5",
+      "role_code": "consultant",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "85",
+      "occurred_at": "28/10/2026 21:30:00",
+      "actor_user_id": "4",
+      "role_code": "account_admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "84",
+      "occurred_at": "28/10/2026 13:30:00",
+      "actor_user_id": "3",
+      "role_code": "recruiter",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "83",
+      "occurred_at": "28/10/2026 05:30:00",
+      "actor_user_id": "2",
+      "role_code": "admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "82",
+      "occurred_at": "27/10/2026 21:30:00",
+      "actor_user_id": "1",
+      "role_code": "super_admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "81",
+      "occurred_at": "27/10/2026 13:30:00",
+      "actor_user_id": "40",
+      "role_code": "consultant",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "80",
+      "occurred_at": "27/10/2026 05:30:00",
+      "actor_user_id": "39",
+      "role_code": "account_admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "79",
+      "occurred_at": "26/10/2026 21:30:00",
+      "actor_user_id": "38",
+      "role_code": "recruiter",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "78",
+      "occurred_at": "26/10/2026 13:30:00",
+      "actor_user_id": "37",
+      "role_code": "admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "77",
+      "occurred_at": "26/10/2026 05:30:00",
+      "actor_user_id": "36",
+      "role_code": "super_admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "76",
+      "occurred_at": "25/10/2026 21:30:00",
+      "actor_user_id": "35",
+      "role_code": "consultant",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "75",
+      "occurred_at": "25/10/2026 13:30:00",
+      "actor_user_id": "34",
+      "role_code": "account_admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "74",
+      "occurred_at": "25/10/2026 05:30:00",
+      "actor_user_id": "33",
+      "role_code": "recruiter",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "73",
+      "occurred_at": "24/10/2026 21:30:00",
+      "actor_user_id": "32",
+      "role_code": "admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "72",
+      "occurred_at": "24/10/2026 13:30:00",
+      "actor_user_id": "31",
+      "role_code": "super_admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "71",
+      "occurred_at": "24/10/2026 05:30:00",
+      "actor_user_id": "30",
+      "role_code": "consultant",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "70",
+      "occurred_at": "23/10/2026 21:30:00",
+      "actor_user_id": "29",
+      "role_code": "account_admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "69",
+      "occurred_at": "23/10/2026 13:30:00",
+      "actor_user_id": "28",
+      "role_code": "recruiter",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "68",
+      "occurred_at": "23/10/2026 05:30:00",
+      "actor_user_id": "27",
+      "role_code": "admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "2",
+      "occurred_at": "22/12/2026 11:43:17",
+      "actor_user_id": "1",
+      "role_code": "system",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "1",
+      "occurred_at": "22/12/2026 11:42:30",
+      "actor_user_id": "1",
+      "role_code": "super_admin",
+      "action_code": "seed_initialized",
+      "target": "master_data.retention_policy",
+      "outcome_code": "success"
+    },
+    {
+      "id": "67",
+      "occurred_at": "22/10/2026 21:30:00",
+      "actor_user_id": "26",
+      "role_code": "super_admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "66",
+      "occurred_at": "22/10/2026 13:30:00",
+      "actor_user_id": "25",
+      "role_code": "consultant",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "65",
+      "occurred_at": "22/10/2026 05:30:00",
+      "actor_user_id": "24",
+      "role_code": "account_admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "64",
+      "occurred_at": "21/10/2026 21:30:00",
+      "actor_user_id": "23",
+      "role_code": "recruiter",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "63",
+      "occurred_at": "21/10/2026 13:30:00",
+      "actor_user_id": "22",
+      "role_code": "admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "62",
+      "occurred_at": "21/10/2026 05:30:00",
+      "actor_user_id": "21",
+      "role_code": "super_admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "61",
+      "occurred_at": "20/10/2026 21:30:00",
+      "actor_user_id": "20",
+      "role_code": "consultant",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "60",
+      "occurred_at": "20/10/2026 13:30:00",
+      "actor_user_id": "19",
+      "role_code": "account_admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "59",
+      "occurred_at": "20/10/2026 05:30:00",
+      "actor_user_id": "18",
+      "role_code": "recruiter",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "58",
+      "occurred_at": "19/10/2026 21:30:00",
+      "actor_user_id": "17",
+      "role_code": "admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "57",
+      "occurred_at": "19/10/2026 13:30:00",
+      "actor_user_id": "16",
+      "role_code": "super_admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "56",
+      "occurred_at": "19/10/2026 05:30:00",
+      "actor_user_id": "15",
+      "role_code": "consultant",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "55",
+      "occurred_at": "18/10/2026 21:30:00",
+      "actor_user_id": "14",
+      "role_code": "account_admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "54",
+      "occurred_at": "18/10/2026 13:30:00",
+      "actor_user_id": "13",
+      "role_code": "recruiter",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "53",
+      "occurred_at": "18/10/2026 05:30:00",
+      "actor_user_id": "12",
+      "role_code": "admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "52",
+      "occurred_at": "17/10/2026 21:30:00",
+      "actor_user_id": "11",
+      "role_code": "super_admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "51",
+      "occurred_at": "17/10/2026 13:30:00",
+      "actor_user_id": "10",
+      "role_code": "consultant",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "50",
+      "occurred_at": "17/10/2026 05:30:00",
+      "actor_user_id": "9",
+      "role_code": "account_admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "49",
+      "occurred_at": "16/10/2026 21:30:00",
+      "actor_user_id": "8",
+      "role_code": "recruiter",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "48",
+      "occurred_at": "16/10/2026 13:30:00",
+      "actor_user_id": "7",
+      "role_code": "admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "47",
+      "occurred_at": "16/10/2026 05:30:00",
+      "actor_user_id": "6",
+      "role_code": "super_admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "46",
+      "occurred_at": "15/10/2026 21:30:00",
+      "actor_user_id": "5",
+      "role_code": "consultant",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "45",
+      "occurred_at": "15/10/2026 13:30:00",
+      "actor_user_id": "4",
+      "role_code": "account_admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "44",
+      "occurred_at": "15/10/2026 05:30:00",
+      "actor_user_id": "3",
+      "role_code": "recruiter",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "43",
+      "occurred_at": "14/10/2026 21:30:00",
+      "actor_user_id": "2",
+      "role_code": "admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "42",
+      "occurred_at": "14/10/2026 13:30:00",
+      "actor_user_id": "1",
+      "role_code": "super_admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "41",
+      "occurred_at": "14/10/2026 05:30:00",
+      "actor_user_id": "40",
+      "role_code": "consultant",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "40",
+      "occurred_at": "13/10/2026 21:30:00",
+      "actor_user_id": "39",
+      "role_code": "account_admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "39",
+      "occurred_at": "13/10/2026 13:30:00",
+      "actor_user_id": "38",
+      "role_code": "recruiter",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "38",
+      "occurred_at": "13/10/2026 05:30:00",
+      "actor_user_id": "37",
+      "role_code": "admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "37",
+      "occurred_at": "12/10/2026 21:30:00",
+      "actor_user_id": "36",
+      "role_code": "super_admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "36",
+      "occurred_at": "12/10/2026 13:30:00",
+      "actor_user_id": "35",
+      "role_code": "consultant",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "35",
+      "occurred_at": "12/10/2026 05:30:00",
+      "actor_user_id": "34",
+      "role_code": "account_admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "34",
+      "occurred_at": "11/10/2026 21:30:00",
+      "actor_user_id": "33",
+      "role_code": "recruiter",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "33",
+      "occurred_at": "11/10/2026 13:30:00",
+      "actor_user_id": "32",
+      "role_code": "admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "32",
+      "occurred_at": "11/10/2026 05:30:00",
+      "actor_user_id": "31",
+      "role_code": "super_admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "122",
+      "occurred_at": "10/11/2026 05:30:00",
+      "actor_user_id": "1",
+      "role_code": "super_admin",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "31",
+      "occurred_at": "10/10/2026 21:30:00",
+      "actor_user_id": "30",
+      "role_code": "consultant",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    },
+    {
+      "id": "30",
+      "occurred_at": "10/10/2026 13:30:00",
+      "actor_user_id": "29",
+      "role_code": "account_admin",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "29",
+      "occurred_at": "10/10/2026 05:30:00",
+      "actor_user_id": "28",
+      "role_code": "recruiter",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "121",
+      "occurred_at": "09/11/2026 21:30:00",
+      "actor_user_id": "40",
+      "role_code": "consultant",
+      "action_code": "login_device_limit_exceeded",
+      "target": "licensing.user_session",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "120",
+      "occurred_at": "09/11/2026 13:30:00",
+      "actor_user_id": "39",
+      "role_code": "account_admin",
+      "action_code": "user_status_changed",
+      "target": "admin_security.app_user",
+      "outcome_code": "success"
+    },
+    {
+      "id": "119",
+      "occurred_at": "09/11/2026 05:30:00",
+      "actor_user_id": "38",
+      "role_code": "recruiter",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "28",
+      "occurred_at": "09/10/2026 21:30:00",
+      "actor_user_id": "27",
+      "role_code": "admin",
+      "action_code": "candidate_create_denied",
+      "target": "profile.candidate_profile",
+      "outcome_code": "denied"
+    },
+    {
+      "id": "27",
+      "occurred_at": "09/10/2026 13:30:00",
+      "actor_user_id": "26",
+      "role_code": "super_admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "26",
+      "occurred_at": "09/10/2026 05:30:00",
+      "actor_user_id": "25",
+      "role_code": "consultant",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "118",
+      "occurred_at": "08/11/2026 21:30:00",
+      "actor_user_id": "37",
+      "role_code": "admin",
+      "action_code": "job_published",
+      "target": "recruitment.job_requirement",
+      "outcome_code": "success"
+    },
+    {
+      "id": "117",
+      "occurred_at": "08/11/2026 13:30:00",
+      "actor_user_id": "36",
+      "role_code": "super_admin",
+      "action_code": "wallet_debit",
+      "target": "billing.wallet_ledger_entry",
+      "outcome_code": "success"
+    },
+    {
+      "id": "116",
+      "occurred_at": "08/11/2026 05:30:00",
+      "actor_user_id": "35",
+      "role_code": "consultant",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "25",
+      "occurred_at": "08/10/2026 21:30:00",
+      "actor_user_id": "24",
+      "role_code": "account_admin",
+      "action_code": "session_revoked",
+      "target": "licensing.user_session",
+      "outcome_code": "success"
+    },
+    {
+      "id": "24",
+      "occurred_at": "08/10/2026 13:30:00",
+      "actor_user_id": "23",
+      "role_code": "recruiter",
+      "action_code": "role_assigned",
+      "target": "admin_security.user_role",
+      "outcome_code": "success"
+    }
+  ],
+  "audit_actions": [
+    {
+      "action_code": "login_device_limit_exceeded",
+      "outcome_code": "denied",
+      "cnt": "18"
+    },
+    {
+      "action_code": "role_assigned",
+      "outcome_code": "success",
+      "cnt": "18"
+    },
+    {
+      "action_code": "wallet_debit",
+      "outcome_code": "success",
+      "cnt": "17"
+    },
+    {
+      "action_code": "candidate_create_denied",
+      "outcome_code": "denied",
+      "cnt": "17"
+    },
+    {
+      "action_code": "user_status_changed",
+      "outcome_code": "success",
+      "cnt": "17"
+    },
+    {
+      "action_code": "session_revoked",
+      "outcome_code": "success",
+      "cnt": "17"
+    },
+    {
+      "action_code": "job_published",
+      "outcome_code": "success",
+      "cnt": "17"
+    },
+    {
+      "action_code": "seed_initialized",
+      "outcome_code": "success",
+      "cnt": "1"
+    }
+  ],
+  "gig_list": [
+    {
+      "gig_assignment_id": "1",
+      "external_handoff_ref": "EXT-GIG-000001",
+      "gig_title": "Gig Project #1",
+      "organisation_name": "Northbridge Client 1",
+      "gig_worker_name": "Gig Pro 1",
+      "estimated_amount": "18400.00",
+      "total_reconciled_amount": "17900.00",
+      "projected_amount": "19400.00"
+    },
+    {
+      "gig_assignment_id": "2",
+      "external_handoff_ref": "EXT-GIG-000002",
+      "gig_title": "Gig Project #2",
+      "organisation_name": "Northbridge Client 2",
+      "gig_worker_name": "Gig Pro 2",
+      "estimated_amount": "18800.00",
+      "total_reconciled_amount": "18300.00",
+      "projected_amount": "19800.00"
+    },
+    {
+      "gig_assignment_id": "3",
+      "external_handoff_ref": "EXT-GIG-000003",
+      "gig_title": "Gig Project #3",
+      "organisation_name": "Northbridge Client 3",
+      "gig_worker_name": "Gig Pro 3",
+      "estimated_amount": "19200.00",
+      "total_reconciled_amount": "18700.00",
+      "projected_amount": "20200.00"
+    },
+    {
+      "gig_assignment_id": "4",
+      "external_handoff_ref": "EXT-GIG-000004",
+      "gig_title": "Gig Project #4",
+      "organisation_name": "Northbridge Client 4",
+      "gig_worker_name": "Gig Pro 4",
+      "estimated_amount": "19600.00",
+      "total_reconciled_amount": "19100.00",
+      "projected_amount": "20600.00"
+    },
+    {
+      "gig_assignment_id": "5",
+      "external_handoff_ref": "EXT-GIG-000005",
+      "gig_title": "Gig Project #5",
+      "organisation_name": "Northbridge Client 5",
+      "gig_worker_name": "Gig Pro 5",
+      "estimated_amount": "20000.00",
+      "total_reconciled_amount": "19500.00",
+      "projected_amount": "21000.00"
+    },
+    {
+      "gig_assignment_id": "6",
+      "external_handoff_ref": "EXT-GIG-000006",
+      "gig_title": "Gig Project #6",
+      "organisation_name": "Northbridge Client 6",
+      "gig_worker_name": "Gig Pro 6",
+      "estimated_amount": "20400.00",
+      "total_reconciled_amount": "19900.00",
+      "projected_amount": "21400.00"
+    },
+    {
+      "gig_assignment_id": "7",
+      "external_handoff_ref": "EXT-GIG-000007",
+      "gig_title": "Gig Project #7",
+      "organisation_name": "Northbridge Client 7",
+      "gig_worker_name": "Gig Pro 7",
+      "estimated_amount": "20800.00",
+      "total_reconciled_amount": "20300.00",
+      "projected_amount": "21800.00"
+    },
+    {
+      "gig_assignment_id": "8",
+      "external_handoff_ref": "EXT-GIG-000008",
+      "gig_title": "Gig Project #8",
+      "organisation_name": "Northbridge Client 8",
+      "gig_worker_name": "Gig Pro 8",
+      "estimated_amount": "21200.00",
+      "total_reconciled_amount": "20700.00",
+      "projected_amount": "22200.00"
+    },
+    {
+      "gig_assignment_id": "9",
+      "external_handoff_ref": "EXT-GIG-000009",
+      "gig_title": "Gig Project #9",
+      "organisation_name": "Northbridge Client 9",
+      "gig_worker_name": "Gig Pro 9",
+      "estimated_amount": "21600.00",
+      "total_reconciled_amount": "21100.00",
+      "projected_amount": "22600.00"
+    },
+    {
+      "gig_assignment_id": "10",
+      "external_handoff_ref": "EXT-GIG-000010",
+      "gig_title": "Gig Project #10",
+      "organisation_name": "Northbridge Client 10",
+      "gig_worker_name": "Gig Pro 10",
+      "estimated_amount": "22000.00",
+      "total_reconciled_amount": "21500.00",
+      "projected_amount": "23000.00"
+    },
+    {
+      "gig_assignment_id": "11",
+      "external_handoff_ref": "EXT-GIG-000011",
+      "gig_title": "Gig Project #11",
+      "organisation_name": "Northbridge Client 11",
+      "gig_worker_name": "Gig Pro 11",
+      "estimated_amount": "22400.00",
+      "total_reconciled_amount": "21900.00",
+      "projected_amount": "23400.00"
+    },
+    {
+      "gig_assignment_id": "12",
+      "external_handoff_ref": "EXT-GIG-000012",
+      "gig_title": "Gig Project #12",
+      "organisation_name": "Northbridge Client 12",
+      "gig_worker_name": "Gig Pro 12",
+      "estimated_amount": "22800.00",
+      "total_reconciled_amount": "22300.00",
+      "projected_amount": "23800.00"
+    },
+    {
+      "gig_assignment_id": "13",
+      "external_handoff_ref": "EXT-GIG-000013",
+      "gig_title": "Gig Project #13",
+      "organisation_name": "Northbridge Client 13",
+      "gig_worker_name": "Gig Pro 13",
+      "estimated_amount": "23200.00",
+      "total_reconciled_amount": "22700.00",
+      "projected_amount": "24200.00"
+    },
+    {
+      "gig_assignment_id": "14",
+      "external_handoff_ref": "EXT-GIG-000014",
+      "gig_title": "Gig Project #14",
+      "organisation_name": "Northbridge Client 14",
+      "gig_worker_name": "Gig Pro 14",
+      "estimated_amount": "23600.00",
+      "total_reconciled_amount": "23100.00",
+      "projected_amount": "24600.00"
+    },
+    {
+      "gig_assignment_id": "15",
+      "external_handoff_ref": "EXT-GIG-000015",
+      "gig_title": "Gig Project #15",
+      "organisation_name": "Northbridge Client 15",
+      "gig_worker_name": "Gig Pro 15",
+      "estimated_amount": "24000.00",
+      "total_reconciled_amount": "23500.00",
+      "projected_amount": "25000.00"
+    },
+    {
+      "gig_assignment_id": "16",
+      "external_handoff_ref": "EXT-GIG-000016",
+      "gig_title": "Gig Project #16",
+      "organisation_name": "Northbridge Client 16",
+      "gig_worker_name": "Gig Pro 16",
+      "estimated_amount": "24400.00",
+      "total_reconciled_amount": "23900.00",
+      "projected_amount": "25400.00"
+    },
+    {
+      "gig_assignment_id": "17",
+      "external_handoff_ref": "EXT-GIG-000017",
+      "gig_title": "Gig Project #17",
+      "organisation_name": "Northbridge Client 17",
+      "gig_worker_name": "Gig Pro 17",
+      "estimated_amount": "24800.00",
+      "total_reconciled_amount": "24300.00",
+      "projected_amount": "25800.00"
+    },
+    {
+      "gig_assignment_id": "18",
+      "external_handoff_ref": "EXT-GIG-000018",
+      "gig_title": "Gig Project #18",
+      "organisation_name": "Northbridge Client 18",
+      "gig_worker_name": "Gig Pro 18",
+      "estimated_amount": "25200.00",
+      "total_reconciled_amount": "24700.00",
+      "projected_amount": "26200.00"
+    },
+    {
+      "gig_assignment_id": "19",
+      "external_handoff_ref": "EXT-GIG-000019",
+      "gig_title": "Gig Project #19",
+      "organisation_name": "Northbridge Client 19",
+      "gig_worker_name": "Gig Pro 19",
+      "estimated_amount": "25600.00",
+      "total_reconciled_amount": "25100.00",
+      "projected_amount": "26600.00"
+    },
+    {
+      "gig_assignment_id": "20",
+      "external_handoff_ref": "EXT-GIG-000020",
+      "gig_title": "Gig Project #20",
+      "organisation_name": "Northbridge Client 20",
+      "gig_worker_name": "Gig Pro 20",
+      "estimated_amount": "26000.00",
+      "total_reconciled_amount": "25500.00",
+      "projected_amount": "27000.00"
+    },
+    {
+      "gig_assignment_id": "21",
+      "external_handoff_ref": "EXT-GIG-000021",
+      "gig_title": "Gig Project #21",
+      "organisation_name": "Northbridge Client 21",
+      "gig_worker_name": "Gig Pro 21",
+      "estimated_amount": "26400.00",
+      "total_reconciled_amount": "25900.00",
+      "projected_amount": "27400.00"
+    },
+    {
+      "gig_assignment_id": "22",
+      "external_handoff_ref": "EXT-GIG-000022",
+      "gig_title": "Gig Project #22",
+      "organisation_name": "Northbridge Client 22",
+      "gig_worker_name": "Gig Pro 22",
+      "estimated_amount": "26800.00",
+      "total_reconciled_amount": "26300.00",
+      "projected_amount": "27800.00"
+    },
+    {
+      "gig_assignment_id": "23",
+      "external_handoff_ref": "EXT-GIG-000023",
+      "gig_title": "Gig Project #23",
+      "organisation_name": "Northbridge Client 23",
+      "gig_worker_name": "Gig Pro 23",
+      "estimated_amount": "27200.00",
+      "total_reconciled_amount": "26700.00",
+      "projected_amount": "28200.00"
+    },
+    {
+      "gig_assignment_id": "24",
+      "external_handoff_ref": "EXT-GIG-000024",
+      "gig_title": "Gig Project #24",
+      "organisation_name": "Northbridge Client 24",
+      "gig_worker_name": "Gig Pro 24",
+      "estimated_amount": "27600.00",
+      "total_reconciled_amount": "27100.00",
+      "projected_amount": "28600.00"
+    },
+    {
+      "gig_assignment_id": "25",
+      "external_handoff_ref": "EXT-GIG-000025",
+      "gig_title": "Gig Project #25",
+      "organisation_name": "Northbridge Client 25",
+      "gig_worker_name": "Gig Pro 25",
+      "estimated_amount": "28000.00",
+      "total_reconciled_amount": "27500.00",
+      "projected_amount": "29000.00"
+    }
+  ],
+  "languages": [
+    {
+      "language_name": "Tamil",
+      "native_name": "தமிழ்",
+      "cnt": "16667"
+    },
+    {
+      "language_name": "Telugu",
+      "native_name": "తెలుగు",
+      "cnt": "16667"
+    },
+    {
+      "language_name": "Hindi",
+      "native_name": "हिन्दी",
+      "cnt": "16667"
+    },
+    {
+      "language_name": "English",
+      "native_name": "English",
+      "cnt": "16667"
+    },
+    {
+      "language_name": "Japanese",
+      "native_name": "日本語",
+      "cnt": "16666"
+    },
+    {
+      "language_name": "Arabic",
+      "native_name": "العربية",
+      "cnt": "16666"
+    }
+  ]
+}

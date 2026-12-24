@@ -1,0 +1,51 @@
+{
+  "idx_types": [
+    {
+      "access_method": "btree",
+      "cnt": "308"
+    },
+    {
+      "access_method": "gin",
+      "cnt": "3"
+    },
+    {
+      "access_method": "gist",
+      "cnt": "3"
+    }
+  ],
+  "invalid_idx": 0,
+  "rls_tables": 2,
+  "funcs": 13,
+  "trigs": 108,
+  "disabled_trigs": 0,
+  "cons": [
+    {
+      "contype": "c",
+      "cnt": "117"
+    },
+    {
+      "contype": "f",
+      "cnt": "335"
+    },
+    {
+      "contype": "n",
+      "cnt": "1016"
+    },
+    {
+      "contype": "p",
+      "cnt": "134"
+    },
+    {
+      "contype": "u",
+      "cnt": "88"
+    },
+    {
+      "contype": "x",
+      "cnt": "3"
+    }
+  ],
+  "db_mb": 278.4,
+  "total_rows": 924275,
+  "zero_row_tbls": 54,
+  "total_policies": 7
+}

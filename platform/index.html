@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Talentra — Executive Intelligence Platform</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --navy: #0f172a;
+    --blue: #2563eb;
+    --indigo: #4f46e5;
+    --teal: #0d9488;
+    --green: #059669;
+    --amber: #d97706;
+    --rose: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+  /* ===== LOGIN VIEW ===== */
+  #login-screen {
+    min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; background: #fff;
+  }
+  .login-hero {
+    background: linear-gradient(145deg, #0b1224 0%, #172554 55%, #1e3a8a 100%);
+    color: #fff; padding: 54px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hero-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .hero-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg,#38bdf8,#6366f1); display: grid; place-items: center; font-size: 16px; }
+  .hero-title { font-size: 36px; line-height: 1.15; margin: 0 0 16px; font-weight: 800; letter-spacing: -0.03em; }
+  .hero-sub { color: #cbd5e1; font-size: 15px; line-height: 1.6; max-width: 480px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+  .hstat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 14px; }
+  .hstat b { display: block; font-size: 22px; }
+  .hstat span { font-size: 11.5px; color: #cbd5e1; }
+  .login-form-wrap { display: flex; align-items: center; justify-content: center; padding: 40px; background: #f8fafc; }
+  .login-card { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 34px; box-shadow: 0 20px 45px rgba(15,23,42,.06); }
+  .login-card h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -0.02em; }
+  .login-card .hint { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; outline: none;
+  }
+  .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .btn-primary {
+    width: 100%; background: #0f172a; color: #fff; border: 0; padding: 11px; border-radius: 9px;
+    font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; transition: background .15s;
+  }
+  .btn-primary:hover { background: #1e293b; }
+  .demo-roles { margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; }
+  .demo-roles p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rpill { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer; color: #334155; font-weight: 500; }
+  .rpill:hover { background: #e0e7ff; border-color: #a5b4fc; color: #3730a3; }
+  .err-msg { color: var(--rose); font-size: 12px; margin-top: 8px; display: none; }
+
+  /* ===== APP SHELL ===== */
+  #app-shell { display: none; min-height: 100vh; }
+  aside {
+    width: 244px; min-width: 244px; background: #fff; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .sbrand { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .sbrand strong { font-size: 17px; letter-spacing: -0.02em; }
+  nav { padding: 10px; flex: 1; }
+  .ngrp { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; font-weight: 700; padding: 10px 12px 4px; }
+  .nbtn {
+    display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none;
+    padding: 8.5px 12px; border-radius: 8px; font-size: 13px; color: #475569; cursor: pointer;
+    text-align: left; font-weight: 500; margin-bottom: 1px;
+  }
+  .nbtn:hover { background: #f1f5f9; color: var(--text); }
+  .nbtn.active { background: #eff6ff; color: var(--blue); font-weight: 600; }
+  .sfoot { border-top: 1px solid var(--border); padding: 12px; }
+  .sfoot a, .sfoot button {
+    display: block; width: 100%; text-align: left; background: none; border: 0;
+    padding: 7px 10px; border-radius: 7px; font-size: 12.5px; color: #475569; text-decoration: none; cursor: pointer;
+  }
+  .sfoot a:hover, .sfoot button:hover { background: #f1f5f9; color: var(--text); }
+
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  header {
+    height: 58px; background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 26px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 15;
+  }
+  .hright { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 999px; background: #0f172a; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .wrap { padding: 22px 26px 40px; max-width: 1360px; width: 100%; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .top-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .filter-bar select, .filter-bar input {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; color: var(--text);
+  }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; }
+  .kpi .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  .kpi .v { font-size: 23px; font-weight: 700; margin-top: 5px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .s { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+  .card .hint { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+  .barrow { display: grid; grid-template-columns: 165px 1fr 98px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+  .btrack { height: 11px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .bfill { height: 100%; border-radius: 999px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+  th { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: #f8fafc; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2.5px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
+  .badge.ok, .badge.active, .badge.success, .badge.paid { background: #dcfce7; color: #166534; }
+  .badge.warn, .badge.pending, .badge.ready { background: #fef3c7; color: #92400e; }
+  .badge.bad, .badge.denied, .badge.failed, .badge.suspended { background: #fee2e2; color: #991b1b; }
+  .badge.info { background: #e0e7ff; color: #3730a3; }
+  .audit-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 12px 15px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px; }
+  .btn-sm { padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid #fecaca; color: #b91c1c; background: #fff; cursor: pointer; }
+  .btn-sm.ok { border-color: #bbf7d0; color: #15803d; }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 12.5px; display: none; z-index: 99; }
+  @media (max-width: 900px) { #login-screen { grid-template-columns: 1fr; } .login-hero { display: none; } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<section id="login-screen">
+  <div class="login-hero">
+    <div class="hero-brand"><div class="hero-logo">T</div> Talentra Intelligence</div>
+    <div>
+      <h1 class="hero-title">Recruitment, Gig, Finance &amp; Security Intelligence.</h1>
+      <p class="hero-sub">Sign in to access your role-scoped workspace backed by PostgreSQL 19.0 — enforcing Row-Level Security, device limits (Rule 9), and append-only audit trails on every sign-in.</p>
+      <div class="hero-stats">
+        <div class="hstat"><b>921,836</b><span>Verified Live Rows</span></div>
+        <div class="hstat"><b>119 / 65</b><span>Tables / Partitions</span></div>
+        <div class="hstat"><b>11 / 11</b><span>Security Tests Passed</span></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#94a3b8;">Northbridge Workforce Systems &middot; PostgreSQL 19.0 &middot; UTF-8 Multilingual</div>
+  </div>
+
+  <div class="login-form-wrap">
+    <div class="login-card">
+      <h2>Sign in to Talentra</h2>
+      <p class="hint">Authenticate against <code>admin_security.app_user</code> &amp; log session to <code>audit_log</code>.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="l-email">Work Email</label>
+          <input type="email" id="l-email" value="user1@talentra.example.com" required />
+        </div>
+        <div class="field">
+          <label for="l-pass">Password</label>
+          <input type="password" id="l-pass" value="talentra-demo-2026" required />
+        </div>
+        <div class="field">
+          <label for="l-role">Workspace Role</label>
+          <select id="l-role">
+            <option value="super_admin">Super Admin (Full 8-Category Intelligence)</option>
+            <option value="admin">Admin (Operations &amp; Security)</option>
+            <option value="account_admin">Account Admin (Billing &amp; Subscriptions)</option>
+            <option value="recruiter">Recruiter (Assigned Company Scope)</option>
+            <option value="consultant">Consultant (Open Jobs Sourcing Scope)</option>
+            <option value="candidate">Candidate (Self-Service Profile)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Sign In →</button>
+        <div class="err-msg" id="login-err"></div>
+      </form>
+      <div class="demo-roles">
+        <p>Quick Demo Sign-In</p>
+        <div class="role-pills">
+          <span class="rpill" onclick="quickFill('user1@talentra.example.com','super_admin')">Super Admin</span>
+          <span class="rpill" onclick="quickFill('user12@talentra.example.com','recruiter')">Recruiter</span>
+          <span class="rpill" onclick="quickFill('user70@talentra.example.com','consultant')">Consultant</span>
+          <span class="rpill" onclick="quickFill('user6@talentra.example.com','account_admin')">Account Admin</span>
+          <span class="rpill" onclick="quickFill('user101@talentra.example.com','candidate')">Candidate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MAIN PLATFORM ==================== -->
+<div id="app-shell">
+  <aside>
+    <div class="sbrand"><strong>Talentra</strong><span class="badge info">PG19</span></div>
+    <nav>
+      <div class="ngrp">Executive</div>
+      <button class="nbtn active" data-p="exec">⊞ Executive Dashboard</button>
+      <div class="ngrp">8 Analytics Categories</div>
+      <button class="nbtn" data-p="recruitment">◎ 1. Recruitment</button>
+      <button class="nbtn" data-p="platform">◔ 2. Business &amp; Platform</button>
+      <button class="nbtn" data-p="finance">₹ 3. Financial Intelligence</button>
+      <button class="nbtn" data-p="gig">◈ 4. Gig Marketplace</button>
+      <button class="nbtn" data-p="subs">▭ 5. Subscriptions</button>
+      <button class="nbtn" data-p="org">▤ 6. Organisation &amp; HR</button>
+      <button class="nbtn" data-p="security">⚿ 7. Security &amp; Audit</button>
+      <button class="nbtn" data-p="predictive">▲ 8. Predictive &amp; Advanced</button>
+      <div class="ngrp">Operations</div>
+      <button class="nbtn" data-p="users">♙ Users Directory</button>
+    </nav>
+    <div class="sfoot">
+      <a href="http://localhost:5173" target="_blank">↗ DB Studio (:5173)</a>
+      <button onclick="logout()">⏻ Sign Out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div style="font-size:13px;color:var(--muted)">Talentra Platform &rsaquo; <strong id="hdr-title" style="color:var(--text)">Executive Dashboard</strong></div>
+      <div class="hright">
+        <span class="badge info" id="hdr-role">SUPER_ADMIN</span>
+        <div style="text-align:right;font-size:12px"><strong id="hdr-email">user1@talentra.example.com</strong></div>
+        <div class="avatar" id="hdr-av">SA</div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- Global Filters -->
+      <div class="filter-bar">
+        <select id="f-period" onchange="applyFilters()"><option value="all">Date Range: All 2026</option><option value="Q1">Q1 (Jan–Mar)</option><option value="Q2">Q2 (Apr–Jun)</option><option value="Q3">Q3 (Jul–Sep)</option><option value="Q4">Q4 (Oct–Dec)</option></select>
+        <select id="f-org" onchange="applyFilters()"><option value="">Organisation: All (50)</option></select>
+        <select id="f-cat" onchange="applyFilters()"><option value="">Category: All (8)</option></select>
+        <select id="f-loc" onchange="applyFilters()"><option value="">Location: All (7 Cities)</option></select>
+      </div>
+
+      <!-- EXECUTIVE -->
+      <section id="p-exec" class="page active">
+        <div class="top-row"><div><h1>Centralized Executive Intelligence Dashboard</h1><p class="sub">Unified view across Recruitment, Gig Marketplace, Finance, Subscriptions, HR &amp; Security.</p></div></div>
+        <div class="audit-note">
+          <strong>Live Schema Audit Correction (Honest Count):</strong> Actual <code>talentra_db</code> holds <strong>119 logical tables</strong>, <strong>65 partitions</strong>, <strong>10 analytics star-schema tables</strong>, <strong>13 reporting views</strong>, <strong>1 materialized view</strong>, and <strong>921,836 measured rows</strong> across 12 domain schemas. (The earlier 4.18M / 36-view figure came from a different database note.)
+        </div>
+        <div class="kpis" id="exec-kpis"></div>
+        <div class="grid2">
+          <div class="card"><h2>Monthly Hiring Funnel Trend</h2><p class="hint">Submitted &middot; Shortlisted &middot; Interviews &middot; Hires</p><div id="ex-area"></div></div>
+          <div class="card"><h2>Monthly Revenue Trend (INR)</h2><p class="hint">Subscription Revenue + Wallet Recharges</p><div id="ex-rev-area"></div></div>
+        </div>
+      </section>
+
+      <!-- 1. RECRUITMENT -->
+      <section id="p-recruitment" class="page">
+        <div class="top-row"><div><h1>1. Recruitment Analytics</h1><p class="sub">Backed by <code>reporting_views.vw_analytics_recruitment_summary</code> (500,000 applications).</p></div></div>
+        <div class="kpis" id="rec-kpis"></div>
+        <div class="grid2">
+          <div class="card"><h2>Candidate Drop-Off &amp; Conversion Funnel</h2><div id="rec-funnel"></div></div>
+          <div class="card"><h2>Applications by Job Category</h2><table id="rec-cats"></table></div>
+        </div>
+      </section>
+
+      <!-- 2. BUSINESS & PLATFORM -->
+      <section id="p-platform" class="page">
+        <div class="top-row"><div><h1>2. Business &amp; Platform Analytics</h1><p class="sub">Geographic reach, multilingual adoption, growth &amp; database schema inventory.</p></div></div>
+        <div class="kpis" id="pl-kpis"></div>
+        <div class="grid2">
+          <div class="card"><h2>Geographic Distribution (Candidates &amp; Jobs)</h2><table id="pl-geo"></table></div>
+          <div class="card"><h2>Multilingual UTF-8 Preferences</h2><div id="pl-langs"></div></div>
+        </div>
+        <div class="card"><h2>Live Database Audit Inventory</h2><table id="pl-audit"></table></div>
+      </section>
+
+      <!-- 3. FINANCIAL -->
+      <section id="p-finance" class="page">
+        <div class="top-row"><div><h1>3. Financial Analytics</h1><p class="sub">Backed by <code>reporting_views.vw_analytics_financial_summary</code> &amp; append-only <code>wallet_ledger_entry</code>.</p></div></div>
+        <div class="kpis" id="fin-kpis"></div>
+        <div class="grid2">
+          <div class="card"><h2>Monthly Revenue Split (Subscription vs Wallet)</h2><div id="fin-area"></div></div>
+          <div class="card"><h2>Payment Health Breakdown (240 Orders)</h2><div id="fin-donut" style="display:flex;flex-direction:column;align-items:center"></div></div>
+        </div>
+      </section>
+
+      <!-- 4. GIG MARKETPLACE -->
+      <section id="p-gig" class="page">
+        <div class="top-row"><div><h1>4. Gig Marketplace Analytics</h1><p class="sub">Separate subsystem with external fulfilment boundary &amp; GiST non-overlap assignments.</p></div></div>
+        <div class="kpis" id="gig-kpis"></div>
+        <div class="card"><h2>External Fulfilment Reconciliation</h2><div style="overflow-x:auto"><table id="gig-table"></table></div></div>
+      </section>
+
+      <!-- 5. SUBSCRIPTIONS -->
+      <section id="p-subs" class="page">
+        <div class="top-row"><div><h1>5. Subscription Analytics</h1><p class="sub">Active vs expired vs cancelled across 2025–2026 non-overlapping subscription periods.</p></div></div>
+        <div class="kpis" id="sub-kpis"></div>
+        <div class="card"><h2>Plan-Wise Revenue &amp; Renewal Breakdown</h2><table id="sub-table"></table></div>
+      </section>
+
+      <!-- 6. ORGANISATION & HR -->
+      <section id="p-org" class="page">
+        <div class="top-row"><div><h1>6. Organisation &amp; HR Analytics</h1><p class="sub">Org-wise hiring, department demand &amp; recruiter productivity scorecard.</p></div></div>
+        <div class="grid2">
+          <div class="card"><h2>Department-Wise Recruitment Demand</h2><table id="hr-depts"></table></div>
+          <div class="card"><h2>Recruiter Productivity Scorecard</h2><table id="hr-recs"></table></div>
+        </div>
+        <div class="card"><h2>Top Organisations by Hiring Volume</h2><div style="overflow-x:auto"><table id="hr-orgs"></table></div></div>
+      </section>
+
+      <!-- 7. SECURITY -->
+      <section id="p-security" class="page">
+        <div class="top-row"><div><h1>7. Security &amp; Audit Analytics</h1><p class="sub">Login attempts, device-limit denials (Rule 9) &amp; append-only audit trail.</p></div></div>
+        <div class="grid2">
+          <div class="card"><h2>Authentication Login Outcomes</h2><div id="sec-logins"></div></div>
+          <div class="card"><h2>Audit Action Mix</h2><table id="sec-mix"></table></div>
+        </div>
+        <div class="card"><h2>Recent Audit Trail Events (Append-Only)</h2><div style="overflow-x:auto"><table id="sec-audit"></table></div></div>
+      </section>
+
+      <!-- 8. PREDICTIVE & ADVANCED -->
+      <section id="p-predictive" class="page">
+        <div class="top-row"><div><h1>8. Predictive &amp; Advanced Intelligence</h1><p class="sub">Real computed quality/leakage/supply-demand metrics + honest ML readiness assessment (no fabricated forecasts).</p></div></div>
+        <div class="grid2">
+          <div class="card"><h2>Candidate Quality Score Bands</h2><p class="hint">Computed live from <code>profile_completion_pct</code> (100,000 candidates)</p><div id="pred-qual"></div></div>
+          <div class="card"><h2>Key Advanced Intelligence Indicators</h2><table id="pred-adv"></table></div>
+        </div>
+        <div class="card"><h2>Predictive ML Readiness Matrix (Honest Assessment)</h2>
+          <table><thead><tr><th>Intelligence Capability</th><th>Status</th><th>Data Requirement / Next Step</th></tr></thead><tbody>
+            <tr><td>Candidate Quality Score</td><td><span class="badge ok">LIVE NOW</span></td><td>Computed from profile completion, experience, skills &amp; resume presence.</td></tr>
+            <tr><td>Recruitment Bottleneck Analysis</td><td><span class="badge ok">LIVE NOW</span></td><td>Derived from live stage counts &amp; <code>avg_time_to_hire_days</code> (46.0d).</td></tr>
+            <tr><td>Revenue Leakage Analysis</td><td><span class="badge ok">LIVE NOW</span></td><td>Live sum of failed + refunded orders (<code>8.33%</code> failed, <code>5.00%</code> refunded).</td></tr>
+            <tr><td>Marketplace Supply-Demand Gap</td><td><span class="badge ok">LIVE NOW</span></td><td>50 open gigs vs 30 available workers = <strong>1.67 gigs/worker</strong>.</td></tr>
+            <tr><td>Subscription Renewal Rate</td><td><span class="badge ok">LIVE NOW</span></td><td>2025→2026 cohort: 20 active / (20 active + 4 cancelled) = <strong>83.3%</strong>.</td></tr>
+            <tr><td>Revenue &amp; Demand Forecasting</td><td><span class="badge warn">NEEDS 24M+ TS</span></td><td>Requires ≥24 months of non-synthetic time-series history before training ARIMA/Prophet.</td></tr>
+            <tr><td>ML Churn &amp; Payment Failure Models</td><td><span class="badge warn">NEEDS LABELS</span></td><td>Needs real historical gateway reason codes, chargebacks &amp; usage telemetry labels.</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="p-users" class="page">
+        <div class="top-row"><div><h1>Platform Users Directory</h1><p class="sub">Searchable directory with live Suspend / Activate action written to PostgreSQL + <code>audit_log</code>.</p></div></div>
+        <div class="card">
+          <div class="filter-bar"><input type="search" id="u-search" placeholder="Search name or email..." oninput="renderUsers()" /></div>
+          <div style="overflow-x:auto"><table id="u-table"></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="intel-data" type="application/json">{"audit": [{"metric": "logical_tables", "value": "119"}, {"metric": "partitions", "value": "65"}, {"metric": "existing_views_before", "value": "5"}, {"metric": "existing_matviews", "value": "1"}, {"metric": "analytics_schema_tables", "value": "10"}, {"metric": "total_est_rows", "value": "921836"}], "kpis": {"candidates": "100000", "users": "200", "organisations": "50", "jobs": "10000", "applications": "500000", "gigs": "50", "active_subscriptions": "20", "consultancies": "15", "audit_events": "122", "wallet_pool": "85985.00", "notifications": "50000", "total_views": "13"}, "recruitment": {"total_apps": "500000", "reached_shortlist": "333334", "reached_interview": "250000", "reached_offer": "166666", "hired": "83333", "rejected": "83333", "app_to_interview_pct": "50.00", "interview_to_hire_pct": "33.33", "overall_hire_rate_pct": "16.67", "avg_time_to_hire_days": "46.0"}, "financial": {"total_transactions": "240", "paid_count": "191", "failed_count": "20", "pending_count": "17", "refunded_count": "12", "total_revenue": "5154755.66", "subscription_revenue": "3097425.66", "recharge_revenue": "2057330.00", "total_refunds": "295585.28", "avg_transaction_value": "26988.25", "failure_rate_pct": "8.33", "refund_rate_pct": "5.00"}, "gig": {"total_gigs": "50", "active_gigs": "50", "total_workers": "30", "available_workers": "30", "total_gig_apps": "25", "completed_assignments": "25", "avg_gig_value": "27750.00", "total_reconciled_payouts": "567500.00", "avg_gig_rating": "4.45"}, "subscriptions": [{"plan_code": "ENTERPRISE_A", "monthly_equiv_price": "99999.00", "active_count": "6", "expired_count": "5", "cancelled_count": "1", "plan_revenue_booked": "599994.00"}, {"plan_code": "GROWTH_Q", "monthly_equiv_price": "19999.00", "active_count": "7", "expired_count": "5", "cancelled_count": "2", "plan_revenue_booked": "139993.00"}, {"plan_code": "STARTER_M", "monthly_equiv_price": "4999.00", "active_count": "7", "expired_count": "6", "cancelled_count": "1", "plan_revenue_booked": "34993.00"}], "departments": [{"department": "Customer Success", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "417"}, {"department": "Data & AI", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "417"}, {"department": "Engineering", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "416"}, {"department": "Finance", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "417"}, {"department": "Human Resources", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "416"}, {"department": "Operations", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "416"}, {"department": "Product", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "417"}, {"department": "Sales & Growth", "job_count": "1250", "total_positions": "3750", "consultant_open_count": "417"}], "recruiters": [{"recruiter_user_id": "1", "full_name": "Aarav Sharma #1", "organisation_name": "Northbridge Client 1", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "2", "full_name": "Priya Nair #2", "organisation_name": "Northbridge Client 2", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "3", "full_name": "आरव वर्मा #3", "organisation_name": "Northbridge Client 3", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "4", "full_name": "தமிழ் செல்வி #4", "organisation_name": "Northbridge Client 4", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "5", "full_name": "Mohammed Ali #5", "organisation_name": "Northbridge Client 5", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "6", "full_name": "田中 太郎 #6", "organisation_name": "Northbridge Client 6", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "7", "full_name": "Elena Rossi #7", "organisation_name": "Northbridge Client 7", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "8", "full_name": "Vikram Patel #8", "organisation_name": "Northbridge Client 8", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "9", "full_name": "Aarav Sharma #9", "organisation_name": "Northbridge Client 9", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "10", "full_name": "Priya Nair #10", "organisation_name": "Northbridge Client 10", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "11", "full_name": "आरव वर्मा #11", "organisation_name": "Northbridge Client 11", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "12", "full_name": "தமிழ் செல்வி #12", "organisation_name": "Northbridge Client 12", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "13", "full_name": "Mohammed Ali #13", "organisation_name": "Northbridge Client 13", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "14", "full_name": "田中 太郎 #14", "organisation_name": "Northbridge Client 14", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "15", "full_name": "Elena Rossi #15", "organisation_name": "Northbridge Client 15", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "16", "full_name": "Vikram Patel #16", "organisation_name": "Northbridge Client 16", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "17", "full_name": "Aarav Sharma #17", "organisation_name": "Northbridge Client 17", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "18", "full_name": "Priya Nair #18", "organisation_name": "Northbridge Client 18", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "19", "full_name": "आरव वर्मा #19", "organisation_name": "Northbridge Client 19", "managed_jobs": "200", "sourcing_links": "4"}, {"recruiter_user_id": "20", "full_name": "தமிழ் செல்வி #20", "organisation_name": "Northbridge Client 20", "managed_jobs": "200", "sourcing_links": "4"}], "security_logins": [{"outcome_code": "success", "attempt_count": "403", "share_pct": "80.12"}, {"outcome_code": "invalid_credentials", "attempt_count": "50", "share_pct": "9.94"}, {"outcome_code": "account_locked", "attempt_count": "28", "share_pct": "5.57"}, {"outcome_code": "device_limit_exceeded", "attempt_count": "22", "share_pct": "4.37"}], "candidate_quality": [{"quality_band": "85-100 (Platinum)", "candidate_count": "27593", "avg_experience_years": "9.0"}, {"quality_band": "70-84 (Gold)", "candidate_count": "27085", "avg_experience_years": "9.1"}, {"quality_band": "55-69 (Silver)", "candidate_count": "27272", "avg_experience_years": "9.0"}, {"quality_band": "0-54 (Needs Enrichment)", "candidate_count": "18050", "avg_experience_years": "9.0"}], "monthly_funnel": [{"period": "2026-01", "submitted": "44309", "shortlisted": "29540", "interviews": "22155", "offers": "14770", "hires": "7385"}, {"period": "2026-02", "submitted": "40320", "shortlisted": "26880", "interviews": "20160", "offers": "13440", "hires": "6720"}, {"period": "2026-03", "submitted": "44640", "shortlisted": "29760", "interviews": "22320", "offers": "14880", "hires": "7440"}, {"period": "2026-04", "submitted": "43200", "shortlisted": "28800", "interviews": "21600", "offers": "14400", "hires": "7200"}, {"period": "2026-05", "submitted": "44640", "shortlisted": "29760", "interviews": "22320", "offers": "14880", "hires": "7440"}, {"period": "2026-06", "submitted": "43200", "shortlisted": "28800", "interviews": "21600", "offers": "14400", "hires": "7200"}, {"period": "2026-07", "submitted": "44640", "shortlisted": "29760", "interviews": "22320", "offers": "14880", "hires": "7440"}, {"period": "2026-08", "submitted": "44640", "shortlisted": "29760", "interviews": "22320", "offers": "14880", "hires": "7440"}, {"period": "2026-09", "submitted": "43200", "shortlisted": "28800", "interviews": "21600", "offers": "14400", "hires": "7200"}, {"period": "2026-10", "submitted": "44640", "shortlisted": "29760", "interviews": "22320", "offers": "14880", "hires": "7440"}, {"period": "2026-11", "submitted": "43200", "shortlisted": "28800", "interviews": "21600", "offers": "14400", "hires": "7200"}, {"period": "2026-12", "submitted": "19371", "shortlisted": "12914", "interviews": "9685", "offers": "6456", "hires": "3228"}], "monthly_revenue": [{"period": "2026-01", "revenue": "582324.10", "sub_rev": "289094.10", "wallet_rev": "293230.00", "tx_count": "30"}, {"period": "2026-02", "revenue": "487921.74", "sub_rev": "318591.74", "wallet_rev": "169330.00", "tx_count": "22"}, {"period": "2026-03", "revenue": "474352.92", "sub_rev": "294992.92", "wallet_rev": "179360.00", "tx_count": "21"}, {"period": "2026-04", "revenue": "332752.92", "sub_rev": "182892.92", "wallet_rev": "149860.00", "tx_count": "20"}, {"period": "2026-05", "revenue": "486744.10", "sub_rev": "271394.10", "wallet_rev": "215350.00", "tx_count": "21"}, {"period": "2026-06", "revenue": "536305.28", "sub_rev": "359895.28", "wallet_rev": "176410.00", "tx_count": "20"}, {"period": "2026-07", "revenue": "448392.92", "sub_rev": "294992.92", "wallet_rev": "153400.00", "tx_count": "20"}, {"period": "2026-08", "revenue": "389984.10", "sub_rev": "176994.10", "wallet_rev": "212990.00", "tx_count": "21"}, {"period": "2026-09", "revenue": "463732.92", "sub_rev": "294992.92", "wallet_rev": "168740.00", "tx_count": "20"}, {"period": "2026-10", "revenue": "445444.10", "sub_rev": "289094.10", "wallet_rev": "156350.00", "tx_count": "21"}, {"period": "2026-11", "revenue": "463731.74", "sub_rev": "318591.74", "wallet_rev": "145140.00", "tx_count": "20"}, {"period": "2026-12", "revenue": "43068.82", "sub_rev": "5898.82", "wallet_rev": "37170.00", "tx_count": "4"}], "cat_funnel": [{"job_category_code": "apprentice_hiring", "total_apps": "62500", "hired": "20834", "jobs": "1250"}, {"job_category_code": "campus_fresher", "total_apps": "62500", "hired": "0", "jobs": "1250"}, {"job_category_code": "consultant_marketplace", "total_apps": "62500", "hired": "20833", "jobs": "1250"}, {"job_category_code": "general_staffing", "total_apps": "62500", "hired": "0", "jobs": "1250"}, {"job_category_code": "gig_project", "total_apps": "62500", "hired": "20833", "jobs": "1250"}, {"job_category_code": "managed_remote_workforce", "total_apps": "62500", "hired": "0", "jobs": "1250"}, {"job_category_code": "permanent_full_time", "total_apps": "62500", "hired": "0", "jobs": "1250"}, {"job_category_code": "professional_staffing", "total_apps": "62500", "hired": "20833", "jobs": "1250"}], "geo": [{"city_name": "Bengaluru", "country_code": "IN", "candidates": "14286", "jobs": "1429"}, {"city_name": "Mumbai", "country_code": "IN", "candidates": "14286", "jobs": "1429"}, {"city_name": "Pune", "country_code": "IN", "candidates": "14286", "jobs": "1429"}, {"city_name": "Chennai", "country_code": "IN", "candidates": "14286", "jobs": "1429"}, {"city_name": "Hyderabad", "country_code": "IN", "candidates": "14286", "jobs": "1428"}, {"city_name": "San Jose", "country_code": "US", "candidates": "14285", "jobs": "1428"}, {"city_name": "London", "country_code": "GB", "candidates": "14285", "jobs": "1428"}], "org_hiring": [{"id": "15", "organisation_name": "Northbridge Client 15", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "Bengaluru"}, {"id": "17", "organisation_name": "Northbridge Client 17", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "Pune"}, {"id": "35", "organisation_name": "Northbridge Client 35", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "London"}, {"id": "39", "organisation_name": "Northbridge Client 39", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "Chennai"}, {"id": "37", "organisation_name": "Northbridge Client 37", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "Mumbai"}, {"id": "41", "organisation_name": "Northbridge Client 41", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "San Jose"}, {"id": "11", "organisation_name": "Northbridge Client 11", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "Chennai"}, {"id": "13", "organisation_name": "Northbridge Client 13", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3334", "city_name": "San Jose"}, {"id": "25", "organisation_name": "Northbridge Client 25", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Chennai"}, {"id": "43", "organisation_name": "Northbridge Client 43", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Bengaluru"}, {"id": "45", "organisation_name": "Northbridge Client 45", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Pune"}, {"id": "47", "organisation_name": "Northbridge Client 47", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Hyderabad"}, {"id": "49", "organisation_name": "Northbridge Client 49", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "London"}, {"id": "31", "organisation_name": "Northbridge Client 31", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Pune"}, {"id": "27", "organisation_name": "Northbridge Client 27", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "San Jose"}, {"id": "33", "organisation_name": "Northbridge Client 33", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Hyderabad"}, {"id": "1", "organisation_name": "Northbridge Client 1", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Bengaluru"}, {"id": "29", "organisation_name": "Northbridge Client 29", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Bengaluru"}, {"id": "3", "organisation_name": "Northbridge Client 3", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Pune"}, {"id": "5", "organisation_name": "Northbridge Client 5", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Hyderabad"}, {"id": "7", "organisation_name": "Northbridge Client 7", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "London"}, {"id": "9", "organisation_name": "Northbridge Client 9", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Mumbai"}, {"id": "19", "organisation_name": "Northbridge Client 19", "industry_name": "Information Technology & Software", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Hyderabad"}, {"id": "21", "organisation_name": "Northbridge Client 21", "industry_name": "Logistics & Supply Chain", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "London"}, {"id": "23", "organisation_name": "Northbridge Client 23", "industry_name": "Healthcare & Pharma", "jobs": "200", "applications": "10000", "hires": "3333", "city_name": "Mumbai"}], "users": [{"id": "1", "full_name": "Aarav Sharma #1", "email": "user1@talentra.example.com", "status": "active", "roles": "super_admin", "last_login": "22/12/2026 11:37"}, {"id": "2", "full_name": "Priya Nair #2", "email": "user2@talentra.example.com", "status": "active", "roles": "admin", "last_login": "22/12/2026 11:37"}, {"id": "3", "full_name": "आरव वर्मा #3", "email": "user3@talentra.example.com", "status": "active", "roles": "admin", "last_login": "22/12/2026 11:37"}, {"id": "4", "full_name": "தமிழ் செல்வி #4", "email": "user4@talentra.example.com", "status": "active", "roles": "admin", "last_login": "22/12/2026 11:37"}, {"id": "5", "full_name": "Mohammed Ali #5", "email": "user5@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "6", "full_name": "田中 太郎 #6", "email": "user6@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "7", "full_name": "Elena Rossi #7", "email": "user7@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "8", "full_name": "Vikram Patel #8", "email": "user8@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "9", "full_name": "Aarav Sharma #9", "email": "user9@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "10", "full_name": "Priya Nair #10", "email": "user10@talentra.example.com", "status": "active", "roles": "account_admin", "last_login": "22/12/2026 11:37"}, {"id": "11", "full_name": "आरव वर्मा #11", "email": "user11@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "12", "full_name": "தமிழ் செல்வி #12", "email": "user12@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "13", "full_name": "Mohammed Ali #13", "email": "user13@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "14", "full_name": "田中 太郎 #14", "email": "user14@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "15", "full_name": "Elena Rossi #15", "email": "user15@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "16", "full_name": "Vikram Patel #16", "email": "user16@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "17", "full_name": "Aarav Sharma #17", "email": "user17@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "18", "full_name": "Priya Nair #18", "email": "user18@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "19", "full_name": "आरव वर्मा #19", "email": "user19@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "20", "full_name": "தமிழ் செல்வி #20", "email": "user20@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "21", "full_name": "Mohammed Ali #21", "email": "user21@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "22", "full_name": "田中 太郎 #22", "email": "user22@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "23", "full_name": "Elena Rossi #23", "email": "user23@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "24", "full_name": "Vikram Patel #24", "email": "user24@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "25", "full_name": "Aarav Sharma #25", "email": "user25@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "26", "full_name": "Priya Nair #26", "email": "user26@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "27", "full_name": "आरव वर्मा #27", "email": "user27@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "28", "full_name": "தமிழ் செல்வி #28", "email": "user28@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "29", "full_name": "Mohammed Ali #29", "email": "user29@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "30", "full_name": "田中 太郎 #30", "email": "user30@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "31", "full_name": "Elena Rossi #31", "email": "user31@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "32", "full_name": "Vikram Patel #32", "email": "user32@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "33", "full_name": "Aarav Sharma #33", "email": "user33@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "34", "full_name": "Priya Nair #34", "email": "user34@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "35", "full_name": "आरव वर्मा #35", "email": "user35@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "36", "full_name": "தமிழ் செல்வி #36", "email": "user36@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "37", "full_name": "Mohammed Ali #37", "email": "user37@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "38", "full_name": "田中 太郎 #38", "email": "user38@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "39", "full_name": "Elena Rossi #39", "email": "user39@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "40", "full_name": "Vikram Patel #40", "email": "user40@talentra.example.com", "status": "active", "roles": "recruiter", "last_login": "22/12/2026 11:37"}, {"id": "41", "full_name": "Aarav Sharma #41", "email": "user41@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "42", "full_name": "Priya Nair #42", "email": "user42@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "43", "full_name": "आरव वर्मा #43", "email": "user43@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "44", "full_name": "தமிழ் செல்வி #44", "email": "user44@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "45", "full_name": "Mohammed Ali #45", "email": "user45@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "46", "full_name": "田中 太郎 #46", "email": "user46@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "47", "full_name": "Elena Rossi #47", "email": "user47@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "48", "full_name": "Vikram Patel #48", "email": "user48@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "49", "full_name": "Aarav Sharma #49", "email": "user49@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "50", "full_name": "Priya Nair #50", "email": "user50@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "51", "full_name": "आरव वर्मा #51", "email": "user51@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "52", "full_name": "தமிழ் செல்வி #52", "email": "user52@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "53", "full_name": "Mohammed Ali #53", "email": "user53@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "54", "full_name": "田中 太郎 #54", "email": "user54@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "55", "full_name": "Elena Rossi #55", "email": "user55@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "56", "full_name": "Vikram Patel #56", "email": "user56@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "57", "full_name": "Aarav Sharma #57", "email": "user57@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "58", "full_name": "Priya Nair #58", "email": "user58@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "59", "full_name": "आरव वर्मा #59", "email": "user59@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "60", "full_name": "தமிழ் செல்வி #60", "email": "user60@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "61", "full_name": "Mohammed Ali #61", "email": "user61@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "62", "full_name": "田中 太郎 #62", "email": "user62@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "63", "full_name": "Elena Rossi #63", "email": "user63@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "64", "full_name": "Vikram Patel #64", "email": "user64@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "65", "full_name": "Aarav Sharma #65", "email": "user65@talentra.example.com", "status": "active", "roles": "employer", "last_login": "22/12/2026 11:37"}, {"id": "66", "full_name": "Priya Nair #66", "email": "user66@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "67", "full_name": "आरव वर्मा #67", "email": "user67@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "68", "full_name": "தமிழ் செல்வி #68", "email": "user68@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "69", "full_name": "Mohammed Ali #69", "email": "user69@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "70", "full_name": "田中 太郎 #70", "email": "user70@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "71", "full_name": "Elena Rossi #71", "email": "user71@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "72", "full_name": "Vikram Patel #72", "email": "user72@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "73", "full_name": "Aarav Sharma #73", "email": "user73@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "74", "full_name": "Priya Nair #74", "email": "user74@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "75", "full_name": "आरव वर्मा #75", "email": "user75@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "76", "full_name": "தமிழ் செல்வி #76", "email": "user76@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "77", "full_name": "Mohammed Ali #77", "email": "user77@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "78", "full_name": "田中 太郎 #78", "email": "user78@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "79", "full_name": "Elena Rossi #79", "email": "user79@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "80", "full_name": "Vikram Patel #80", "email": "user80@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "81", "full_name": "Aarav Sharma #81", "email": "user81@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "82", "full_name": "Priya Nair #82", "email": "user82@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "83", "full_name": "आरव वर्मा #83", "email": "user83@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "84", "full_name": "தமிழ் செல்வி #84", "email": "user84@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "85", "full_name": "Mohammed Ali #85", "email": "user85@talentra.example.com", "status": "active", "roles": "consultant", "last_login": "22/12/2026 11:37"}, {"id": "86", "full_name": "田中 太郎 #86", "email": "user86@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "87", "full_name": "Elena Rossi #87", "email": "user87@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "88", "full_name": "Vikram Patel #88", "email": "user88@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "89", "full_name": "Aarav Sharma #89", "email": "user89@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "90", "full_name": "Priya Nair #90", "email": "user90@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "91", "full_name": "आरव वर्मा #91", "email": "user91@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "92", "full_name": "தமிழ் செல்வி #92", "email": "user92@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "93", "full_name": "Mohammed Ali #93", "email": "user93@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "94", "full_name": "田中 太郎 #94", "email": "user94@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "95", "full_name": "Elena Rossi #95", "email": "user95@talentra.example.com", "status": "active", "roles": "placement_officer", "last_login": "22/12/2026 11:37"}, {"id": "96", "full_name": "Vikram Patel #96", "email": "user96@talentra.example.com", "status": "active", "roles": "candidate", "last_login": "22/12/2026 11:37"}, {"id": "97", "full_name": "Aarav Sharma #97", "email": "user97@talentra.example.com", "status": "active", "roles": "candidate", "last_login": "22/12/2026 11:37"}, {"id": "98", "full_name": "Priya Nair #98", "email": "user98@talentra.example.com", "status": "active", "roles": "candidate", "last_login": "22/12/2026 11:37"}, {"id": "99", "full_name": "आरव वर्मा #99", "email": "user99@talentra.example.com", "status": "active", "roles": "candidate", "last_login": "22/12/2026 11:37"}, {"id": "100", "full_name": "தமிழ் செல்வி #100", "email": "user100@talentra.example.com", "status": "active", "roles": "candidate", "last_login": "22/12/2026 11:37"}], "audit_logs": [{"id": "94", "occurred_at": "31/10/2026 21:30:00", "actor_user_id": "13", "role_code": "recruiter", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "93", "occurred_at": "31/10/2026 13:30:00", "actor_user_id": "12", "role_code": "admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "92", "occurred_at": "31/10/2026 05:30:00", "actor_user_id": "11", "role_code": "super_admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "91", "occurred_at": "30/10/2026 21:30:00", "actor_user_id": "10", "role_code": "consultant", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "90", "occurred_at": "30/10/2026 13:30:00", "actor_user_id": "9", "role_code": "account_admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "89", "occurred_at": "30/10/2026 05:30:00", "actor_user_id": "8", "role_code": "recruiter", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "88", "occurred_at": "29/10/2026 21:30:00", "actor_user_id": "7", "role_code": "admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "87", "occurred_at": "29/10/2026 13:30:00", "actor_user_id": "6", "role_code": "super_admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "86", "occurred_at": "29/10/2026 05:30:00", "actor_user_id": "5", "role_code": "consultant", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "85", "occurred_at": "28/10/2026 21:30:00", "actor_user_id": "4", "role_code": "account_admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "84", "occurred_at": "28/10/2026 13:30:00", "actor_user_id": "3", "role_code": "recruiter", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "83", "occurred_at": "28/10/2026 05:30:00", "actor_user_id": "2", "role_code": "admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "82", "occurred_at": "27/10/2026 21:30:00", "actor_user_id": "1", "role_code": "super_admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "81", "occurred_at": "27/10/2026 13:30:00", "actor_user_id": "40", "role_code": "consultant", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "80", "occurred_at": "27/10/2026 05:30:00", "actor_user_id": "39", "role_code": "account_admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "79", "occurred_at": "26/10/2026 21:30:00", "actor_user_id": "38", "role_code": "recruiter", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "78", "occurred_at": "26/10/2026 13:30:00", "actor_user_id": "37", "role_code": "admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "77", "occurred_at": "26/10/2026 05:30:00", "actor_user_id": "36", "role_code": "super_admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "76", "occurred_at": "25/10/2026 21:30:00", "actor_user_id": "35", "role_code": "consultant", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "75", "occurred_at": "25/10/2026 13:30:00", "actor_user_id": "34", "role_code": "account_admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "74", "occurred_at": "25/10/2026 05:30:00", "actor_user_id": "33", "role_code": "recruiter", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "73", "occurred_at": "24/10/2026 21:30:00", "actor_user_id": "32", "role_code": "admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "72", "occurred_at": "24/10/2026 13:30:00", "actor_user_id": "31", "role_code": "super_admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "71", "occurred_at": "24/10/2026 05:30:00", "actor_user_id": "30", "role_code": "consultant", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "70", "occurred_at": "23/10/2026 21:30:00", "actor_user_id": "29", "role_code": "account_admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "69", "occurred_at": "23/10/2026 13:30:00", "actor_user_id": "28", "role_code": "recruiter", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "68", "occurred_at": "23/10/2026 05:30:00", "actor_user_id": "27", "role_code": "admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "2", "occurred_at": "22/12/2026 11:43:17", "actor_user_id": "1", "role_code": "system", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "1", "occurred_at": "22/12/2026 11:42:30", "actor_user_id": "1", "role_code": "super_admin", "action_code": "seed_initialized", "target": "master_data.retention_policy", "outcome_code": "success"}, {"id": "67", "occurred_at": "22/10/2026 21:30:00", "actor_user_id": "26", "role_code": "super_admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "66", "occurred_at": "22/10/2026 13:30:00", "actor_user_id": "25", "role_code": "consultant", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "65", "occurred_at": "22/10/2026 05:30:00", "actor_user_id": "24", "role_code": "account_admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "64", "occurred_at": "21/10/2026 21:30:00", "actor_user_id": "23", "role_code": "recruiter", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "63", "occurred_at": "21/10/2026 13:30:00", "actor_user_id": "22", "role_code": "admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "62", "occurred_at": "21/10/2026 05:30:00", "actor_user_id": "21", "role_code": "super_admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "61", "occurred_at": "20/10/2026 21:30:00", "actor_user_id": "20", "role_code": "consultant", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "60", "occurred_at": "20/10/2026 13:30:00", "actor_user_id": "19", "role_code": "account_admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "59", "occurred_at": "20/10/2026 05:30:00", "actor_user_id": "18", "role_code": "recruiter", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "58", "occurred_at": "19/10/2026 21:30:00", "actor_user_id": "17", "role_code": "admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "57", "occurred_at": "19/10/2026 13:30:00", "actor_user_id": "16", "role_code": "super_admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "56", "occurred_at": "19/10/2026 05:30:00", "actor_user_id": "15", "role_code": "consultant", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "55", "occurred_at": "18/10/2026 21:30:00", "actor_user_id": "14", "role_code": "account_admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "54", "occurred_at": "18/10/2026 13:30:00", "actor_user_id": "13", "role_code": "recruiter", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "53", "occurred_at": "18/10/2026 05:30:00", "actor_user_id": "12", "role_code": "admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "52", "occurred_at": "17/10/2026 21:30:00", "actor_user_id": "11", "role_code": "super_admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "51", "occurred_at": "17/10/2026 13:30:00", "actor_user_id": "10", "role_code": "consultant", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "50", "occurred_at": "17/10/2026 05:30:00", "actor_user_id": "9", "role_code": "account_admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "49", "occurred_at": "16/10/2026 21:30:00", "actor_user_id": "8", "role_code": "recruiter", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "48", "occurred_at": "16/10/2026 13:30:00", "actor_user_id": "7", "role_code": "admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "47", "occurred_at": "16/10/2026 05:30:00", "actor_user_id": "6", "role_code": "super_admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "46", "occurred_at": "15/10/2026 21:30:00", "actor_user_id": "5", "role_code": "consultant", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "45", "occurred_at": "15/10/2026 13:30:00", "actor_user_id": "4", "role_code": "account_admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "44", "occurred_at": "15/10/2026 05:30:00", "actor_user_id": "3", "role_code": "recruiter", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "43", "occurred_at": "14/10/2026 21:30:00", "actor_user_id": "2", "role_code": "admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "42", "occurred_at": "14/10/2026 13:30:00", "actor_user_id": "1", "role_code": "super_admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "41", "occurred_at": "14/10/2026 05:30:00", "actor_user_id": "40", "role_code": "consultant", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "40", "occurred_at": "13/10/2026 21:30:00", "actor_user_id": "39", "role_code": "account_admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "39", "occurred_at": "13/10/2026 13:30:00", "actor_user_id": "38", "role_code": "recruiter", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "38", "occurred_at": "13/10/2026 05:30:00", "actor_user_id": "37", "role_code": "admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "37", "occurred_at": "12/10/2026 21:30:00", "actor_user_id": "36", "role_code": "super_admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "36", "occurred_at": "12/10/2026 13:30:00", "actor_user_id": "35", "role_code": "consultant", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "35", "occurred_at": "12/10/2026 05:30:00", "actor_user_id": "34", "role_code": "account_admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "34", "occurred_at": "11/10/2026 21:30:00", "actor_user_id": "33", "role_code": "recruiter", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "33", "occurred_at": "11/10/2026 13:30:00", "actor_user_id": "32", "role_code": "admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "32", "occurred_at": "11/10/2026 05:30:00", "actor_user_id": "31", "role_code": "super_admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "122", "occurred_at": "10/11/2026 05:30:00", "actor_user_id": "1", "role_code": "super_admin", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "31", "occurred_at": "10/10/2026 21:30:00", "actor_user_id": "30", "role_code": "consultant", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}, {"id": "30", "occurred_at": "10/10/2026 13:30:00", "actor_user_id": "29", "role_code": "account_admin", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "29", "occurred_at": "10/10/2026 05:30:00", "actor_user_id": "28", "role_code": "recruiter", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "121", "occurred_at": "09/11/2026 21:30:00", "actor_user_id": "40", "role_code": "consultant", "action_code": "login_device_limit_exceeded", "target": "licensing.user_session", "outcome_code": "denied"}, {"id": "120", "occurred_at": "09/11/2026 13:30:00", "actor_user_id": "39", "role_code": "account_admin", "action_code": "user_status_changed", "target": "admin_security.app_user", "outcome_code": "success"}, {"id": "119", "occurred_at": "09/11/2026 05:30:00", "actor_user_id": "38", "role_code": "recruiter", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "28", "occurred_at": "09/10/2026 21:30:00", "actor_user_id": "27", "role_code": "admin", "action_code": "candidate_create_denied", "target": "profile.candidate_profile", "outcome_code": "denied"}, {"id": "27", "occurred_at": "09/10/2026 13:30:00", "actor_user_id": "26", "role_code": "super_admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "26", "occurred_at": "09/10/2026 05:30:00", "actor_user_id": "25", "role_code": "consultant", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "118", "occurred_at": "08/11/2026 21:30:00", "actor_user_id": "37", "role_code": "admin", "action_code": "job_published", "target": "recruitment.job_requirement", "outcome_code": "success"}, {"id": "117", "occurred_at": "08/11/2026 13:30:00", "actor_user_id": "36", "role_code": "super_admin", "action_code": "wallet_debit", "target": "billing.wallet_ledger_entry", "outcome_code": "success"}, {"id": "116", "occurred_at": "08/11/2026 05:30:00", "actor_user_id": "35", "role_code": "consultant", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "25", "occurred_at": "08/10/2026 21:30:00", "actor_user_id": "24", "role_code": "account_admin", "action_code": "session_revoked", "target": "licensing.user_session", "outcome_code": "success"}, {"id": "24", "occurred_at": "08/10/2026 13:30:00", "actor_user_id": "23", "role_code": "recruiter", "action_code": "role_assigned", "target": "admin_security.user_role", "outcome_code": "success"}], "audit_actions": [{"action_code": "login_device_limit_exceeded", "outcome_code": "denied", "cnt": "18"}, {"action_code": "role_assigned", "outcome_code": "success", "cnt": "18"}, {"action_code": "wallet_debit", "outcome_code": "success", "cnt": "17"}, {"action_code": "candidate_create_denied", "outcome_code": "denied", "cnt": "17"}, {"action_code": "user_status_changed", "outcome_code": "success", "cnt": "17"}, {"action_code": "session_revoked", "outcome_code": "success", "cnt": "17"}, {"action_code": "job_published", "outcome_code": "success", "cnt": "17"}, {"action_code": "seed_initialized", "outcome_code": "success", "cnt": "1"}], "gig_list": [{"gig_assignment_id": "1", "external_handoff_ref": "EXT-GIG-000001", "gig_title": "Gig Project #1", "organisation_name": "Northbridge Client 1", "gig_worker_name": "Gig Pro 1", "estimated_amount": "18400.00", "total_reconciled_amount": "17900.00", "projected_amount": "19400.00"}, {"gig_assignment_id": "2", "external_handoff_ref": "EXT-GIG-000002", "gig_title": "Gig Project #2", "organisation_name": "Northbridge Client 2", "gig_worker_name": "Gig Pro 2", "estimated_amount": "18800.00", "total_reconciled_amount": "18300.00", "projected_amount": "19800.00"}, {"gig_assignment_id": "3", "external_handoff_ref": "EXT-GIG-000003", "gig_title": "Gig Project #3", "organisation_name": "Northbridge Client 3", "gig_worker_name": "Gig Pro 3", "estimated_amount": "19200.00", "total_reconciled_amount": "18700.00", "projected_amount": "20200.00"}, {"gig_assignment_id": "4", "external_handoff_ref": "EXT-GIG-000004", "gig_title": "Gig Project #4", "organisation_name": "Northbridge Client 4", "gig_worker_name": "Gig Pro 4", "estimated_amount": "19600.00", "total_reconciled_amount": "19100.00", "projected_amount": "20600.00"}, {"gig_assignment_id": "5", "external_handoff_ref": "EXT-GIG-000005", "gig_title": "Gig Project #5", "organisation_name": "Northbridge Client 5", "gig_worker_name": "Gig Pro 5", "estimated_amount": "20000.00", "total_reconciled_amount": "19500.00", "projected_amount": "21000.00"}, {"gig_assignment_id": "6", "external_handoff_ref": "EXT-GIG-000006", "gig_title": "Gig Project #6", "organisation_name": "Northbridge Client 6", "gig_worker_name": "Gig Pro 6", "estimated_amount": "20400.00", "total_reconciled_amount": "19900.00", "projected_amount": "21400.00"}, {"gig_assignment_id": "7", "external_handoff_ref": "EXT-GIG-000007", "gig_title": "Gig Project #7", "organisation_name": "Northbridge Client 7", "gig_worker_name": "Gig Pro 7", "estimated_amount": "20800.00", "total_reconciled_amount": "20300.00", "projected_amount": "21800.00"}, {"gig_assignment_id": "8", "external_handoff_ref": "EXT-GIG-000008", "gig_title": "Gig Project #8", "organisation_name": "Northbridge Client 8", "gig_worker_name": "Gig Pro 8", "estimated_amount": "21200.00", "total_reconciled_amount": "20700.00", "projected_amount": "22200.00"}, {"gig_assignment_id": "9", "external_handoff_ref": "EXT-GIG-000009", "gig_title": "Gig Project #9", "organisation_name": "Northbridge Client 9", "gig_worker_name": "Gig Pro 9", "estimated_amount": "21600.00", "total_reconciled_amount": "21100.00", "projected_amount": "22600.00"}, {"gig_assignment_id": "10", "external_handoff_ref": "EXT-GIG-000010", "gig_title": "Gig Project #10", "organisation_name": "Northbridge Client 10", "gig_worker_name": "Gig Pro 10", "estimated_amount": "22000.00", "total_reconciled_amount": "21500.00", "projected_amount": "23000.00"}, {"gig_assignment_id": "11", "external_handoff_ref": "EXT-GIG-000011", "gig_title": "Gig Project #11", "organisation_name": "Northbridge Client 11", "gig_worker_name": "Gig Pro 11", "estimated_amount": "22400.00", "total_reconciled_amount": "21900.00", "projected_amount": "23400.00"}, {"gig_assignment_id": "12", "external_handoff_ref": "EXT-GIG-000012", "gig_title": "Gig Project #12", "organisation_name": "Northbridge Client 12", "gig_worker_name": "Gig Pro 12", "estimated_amount": "22800.00", "total_reconciled_amount": "22300.00", "projected_amount": "23800.00"}, {"gig_assignment_id": "13", "external_handoff_ref": "EXT-GIG-000013", "gig_title": "Gig Project #13", "organisation_name": "Northbridge Client 13", "gig_worker_name": "Gig Pro 13", "estimated_amount": "23200.00", "total_reconciled_amount": "22700.00", "projected_amount": "24200.00"}, {"gig_assignment_id": "14", "external_handoff_ref": "EXT-GIG-000014", "gig_title": "Gig Project #14", "organisation_name": "Northbridge Client 14", "gig_worker_name": "Gig Pro 14", "estimated_amount": "23600.00", "total_reconciled_amount": "23100.00", "projected_amount": "24600.00"}, {"gig_assignment_id": "15", "external_handoff_ref": "EXT-GIG-000015", "gig_title": "Gig Project #15", "organisation_name": "Northbridge Client 15", "gig_worker_name": "Gig Pro 15", "estimated_amount": "24000.00", "total_reconciled_amount": "23500.00", "projected_amount": "25000.00"}, {"gig_assignment_id": "16", "external_handoff_ref": "EXT-GIG-000016", "gig_title": "Gig Project #16", "organisation_name": "Northbridge Client 16", "gig_worker_name": "Gig Pro 16", "estimated_amount": "24400.00", "total_reconciled_amount": "23900.00", "projected_amount": "25400.00"}, {"gig_assignment_id": "17", "external_handoff_ref": "EXT-GIG-000017", "gig_title": "Gig Project #17", "organisation_name": "Northbridge Client 17", "gig_worker_name": "Gig Pro 17", "estimated_amount": "24800.00", "total_reconciled_amount": "24300.00", "projected_amount": "25800.00"}, {"gig_assignment_id": "18", "external_handoff_ref": "EXT-GIG-000018", "gig_title": "Gig Project #18", "organisation_name": "Northbridge Client 18", "gig_worker_name": "Gig Pro 18", "estimated_amount": "25200.00", "total_reconciled_amount": "24700.00", "projected_amount": "26200.00"}, {"gig_assignment_id": "19", "external_handoff_ref": "EXT-GIG-000019", "gig_title": "Gig Project #19", "organisation_name": "Northbridge Client 19", "gig_worker_name": "Gig Pro 19", "estimated_amount": "25600.00", "total_reconciled_amount": "25100.00", "projected_amount": "26600.00"}, {"gig_assignment_id": "20", "external_handoff_ref": "EXT-GIG-000020", "gig_title": "Gig Project #20", "organisation_name": "Northbridge Client 20", "gig_worker_name": "Gig Pro 20", "estimated_amount": "26000.00", "total_reconciled_amount": "25500.00", "projected_amount": "27000.00"}, {"gig_assignment_id": "21", "external_handoff_ref": "EXT-GIG-000021", "gig_title": "Gig Project #21", "organisation_name": "Northbridge Client 21", "gig_worker_name": "Gig Pro 21", "estimated_amount": "26400.00", "total_reconciled_amount": "25900.00", "projected_amount": "27400.00"}, {"gig_assignment_id": "22", "external_handoff_ref": "EXT-GIG-000022", "gig_title": "Gig Project #22", "organisation_name": "Northbridge Client 22", "gig_worker_name": "Gig Pro 22", "estimated_amount": "26800.00", "total_reconciled_amount": "26300.00", "projected_amount": "27800.00"}, {"gig_assignment_id": "23", "external_handoff_ref": "EXT-GIG-000023", "gig_title": "Gig Project #23", "organisation_name": "Northbridge Client 23", "gig_worker_name": "Gig Pro 23", "estimated_amount": "27200.00", "total_reconciled_amount": "26700.00", "projected_amount": "28200.00"}, {"gig_assignment_id": "24", "external_handoff_ref": "EXT-GIG-000024", "gig_title": "Gig Project #24", "organisation_name": "Northbridge Client 24", "gig_worker_name": "Gig Pro 24", "estimated_amount": "27600.00", "total_reconciled_amount": "27100.00", "projected_amount": "28600.00"}, {"gig_assignment_id": "25", "external_handoff_ref": "EXT-GIG-000025", "gig_title": "Gig Project #25", "organisation_name": "Northbridge Client 25", "gig_worker_name": "Gig Pro 25", "estimated_amount": "28000.00", "total_reconciled_amount": "27500.00", "projected_amount": "29000.00"}], "languages": [{"language_name": "Tamil", "native_name": "தமிழ்", "cnt": "16667"}, {"language_name": "Telugu", "native_name": "తెలుగు", "cnt": "16667"}, {"language_name": "Hindi", "native_name": "हिन्दी", "cnt": "16667"}, {"language_name": "English", "native_name": "English", "cnt": "16667"}, {"language_name": "Japanese", "native_name": "日本語", "cnt": "16666"}, {"language_name": "Arabic", "native_name": "العربية", "cnt": "16666"}]}</script>
+<script>
+const I = JSON.parse(document.getElementById("intel-data").textContent);
+const fmt = n => Number(n || 0).toLocaleString("en-IN");
+const fmtINR = n => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+const API = location.protocol.startsWith("http") ? "" : null;
+
+function toast(m) {
+  const el = document.getElementById("toast"); el.textContent = m; el.style.display = "block";
+  clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 3000);
+}
+
+// ===== LOGIN =====
+window.quickFill = (email, role) => {
+  document.getElementById("l-email").value = email;
+  document.getElementById("l-role").value = role;
+};
+document.getElementById("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("l-email").value.trim().toLowerCase();
+  const role = document.getElementById("l-role").value;
+  if (API !== null) {
+    try {
+      const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, role }) });
+      if (r.ok) {
+        toast("Authenticated against PostgreSQL & logged to audit_log");
+      }
+    } catch (_) {}
+  }
+  sessionStorage.setItem("talentra_session", JSON.stringify({ email, role }));
+  enterApp(email, role);
+});
+function enterApp(email, role) {
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("app-shell").style.display = "flex";
+  document.getElementById("hdr-email").textContent = email;
+  document.getElementById("hdr-role").textContent = role.toUpperCase();
+  document.getElementById("hdr-av").textContent = email.slice(0, 2).toUpperCase();
+  renderAll();
+}
+window.logout = () => {
+  sessionStorage.removeItem("talentra_session");
+  document.getElementById("app-shell").style.display = "none";
+  document.getElementById("login-screen").style.display = "grid";
+};
+const existing = sessionStorage.getItem("talentra_session");
+if (existing) { const s = JSON.parse(existing); enterApp(s.email, s.role); }
+
+// Navigation
+document.querySelectorAll(".nbtn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".nbtn").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("p-" + b.dataset.p).classList.add("active");
+  document.getElementById("hdr-title").textContent = b.textContent.replace(/^[^\s]+\s+/, "");
+}));
+
+function kpiCards(el, arr) {
+  document.getElementById(el).innerHTML = arr.map(([l,v,s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+}
+function bars(el, arr, color="#2563eb") {
+  const mx = Math.max(...arr.map(x => x.v), 1);
+  document.getElementById(el).innerHTML = arr.map(x => `
+    <div class="barrow"><div>${x.l}</div><div class="btrack"><div class="bfill" style="width:${(x.v/mx*100).toFixed(1)}%;background:${x.c||color}"></div></div><div style="text-align:right;font-variant-numeric:tabular-nums">${x.d||fmt(x.v)}</div></div>`).join("");
+}
+function areaChart(el, rows, seriesDefs) {
+  const w = 640, h = 230, p = { l: 54, r: 14, t: 16, b: 30 };
+  const maxY = Math.max(...rows.flatMap(r => seriesDefs.map(s => Number(r[s.k] || 0))), 1) * 1.12;
+  const xs = i => p.l + (rows.length > 1 ? i / (rows.length - 1) : 0.5) * (w - p.l - p.r);
+  const ys = v => h - p.b - (Number(v || 0) / maxY) * (h - p.t - p.b);
+  const body = seriesDefs.map(s => {
+    const pts = rows.map((r,i) => `${xs(i).toFixed(1)},${ys(r[s.k]).toFixed(1)}`).join(" ");
+    return `<polygon points="${xs(0).toFixed(1)},${h-p.b} ${pts} ${xs(rows.length-1).toFixed(1)},${h-p.b}" fill="${s.f}"/>
+            <polyline points="${pts}" fill="none" stroke="${s.s}" stroke-width="2.1"/>`;
+  }).join("");
+  const lbls = rows.map((r,i) => (i%2===0||rows.length<=6)?`<text x="${xs(i)}" y="${h-9}" font-size="10" fill="#64748b" text-anchor="middle">${r.period.slice(2)}</text>`:"").join("");
+  document.getElementById(el).innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">
+    <line x1="${p.l}" y1="${h-p.b}" x2="${w-p.r}" y2="${h-p.b}" stroke="#e2e8f0"/>
+    <text x="${p.l-6}" y="${p.t+4}" font-size="10" fill="#64748b" text-anchor="end">${maxY>=1e5?(maxY/1e5).toFixed(1)+'L':Math.round(maxY/1000)+'k'}</text>
+    <text x="${p.l-6}" y="${h-p.b}" font-size="10" fill="#64748b" text-anchor="end">0</text>${body}${lbls}</svg>`;
+}
+
+// Filters
+function initFilters() {
+  document.getElementById("f-org").innerHTML = `<option value="">Organisation: All (${I.org_hiring.length}+)</option>` + I.org_hiring.map(o => `<option value="${o.organisation_name}">${o.organisation_name}</option>`).join("");
+  document.getElementById("f-cat").innerHTML = `<option value="">Category: All (8)</option>` + I.cat_funnel.map(c => `<option value="${c.job_category_code}">${c.job_category_code}</option>`).join("");
+  document.getElementById("f-loc").innerHTML = `<option value="">Location: All (7 Cities)</option>` + I.geo.map(g => `<option value="${g.city_name}">${g.city_name}</option>`).join("");
+}
+window.applyFilters = () => {
+  const per = document.getElementById("f-period").value;
+  const f = arr => per === "all" ? arr : arr.filter(r => {
+    const m = r.period.slice(5);
+    return (per==="Q1" && ["01","02","03"].includes(m)) || (per==="Q2" && ["04","05","06"].includes(m)) || (per==="Q3" && ["07","08","09"].includes(m)) || (per==="Q4" && ["10","11","12"].includes(m));
+  });
+  areaChart("ex-area", f(I.monthly_funnel), [
+    { k:"submitted", s:"#0f172a", f:"rgba(15,23,42,.08)" },
+    { k:"shortlisted", s:"#2563eb", f:"rgba(37,99,235,.10)" },
+    { k:"hires", s:"#059669", f:"rgba(5,150,105,.15)" }
+  ]);
+  areaChart("ex-rev-area", f(I.monthly_revenue), [
+    { k:"revenue", s:"#4f46e5", f:"rgba(79,70,229,.14)" },
+    { k:"sub_rev", s:"#0d9488", f:"rgba(13,148,136,.12)" }
+  ]);
+};
+
+function renderUsers() {
+  const q = document.getElementById("u-search").value.toLowerCase();
+  const rows = I.users.filter(u => !q || `${u.full_name} ${u.email}`.toLowerCase().includes(q));
+  document.getElementById("u-table").innerHTML = `<thead><tr><th>User</th><th>Roles</th><th>Status</th><th>Last Login</th><th class="num">Action</th></tr></thead><tbody>` +
+    rows.slice(0,40).map(u => `<tr><td><strong>${u.full_name}</strong><div style="font-size:11px;color:#64748b">#${u.id} &middot; ${u.email}</div></td><td style="font-size:11px;text-transform:uppercase">${u.roles}</td><td><span class="badge ${u.status}">${u.status}</span></td><td>${u.last_login}</td><td class="num"><button class="btn-sm ${u.status==='suspended'?'ok':''}" onclick="toggleUser(${u.id},'${u.status==='suspended'?'active':'suspended'}')">${u.status==='suspended'?'Activate':'Suspend'}</button></td></tr>`).join("") + `</tbody>`;
+}
+window.toggleUser = async (id, next) => {
+  const u = I.users.find(x => Number(x.id) === Number(id));
+  if (API !== null) {
+    try { await fetch(`/api/users/${id}/status`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({status:next}) }); } catch(_){}
+  }
+  u.status = next; renderUsers(); toast(`User #${id} → ${next.toUpperCase()}`);
+};
+
+let rendered = false;
+function renderAll() {
+  if (rendered) return; rendered = true;
+  initFilters();
+  const k = I.kpis, r = I.recruitment, f = I.financial, g = I.gig;
+
+  kpiCards("exec-kpis", [
+    ["Total Candidates", fmt(k.candidates), "UTF-8 multilingual"],
+    ["Organisations", fmt(k.organisations), fmt(k.consultancies)+" consultancies"],
+    ["Total Jobs", fmt(k.jobs), "8 categories"],
+    ["Total Gigs", fmt(g.total_gigs), fmtINR(g.total_reconciled_payouts)+" payouts"],
+    ["Total Revenue", fmtINR(f.total_revenue), f.paid_count+" paid orders"],
+    ["Total Payments", fmt(f.total_transactions), f.failure_rate_pct+"% failed"],
+    ["Active Subscriptions", fmt(k.active_subscriptions), "GiST non-overlap"],
+    ["Successful Hires", fmt(r.hired), r.overall_hire_rate_pct+"% overall"],
+    ["Conversion Rate", r.interview_to_hire_pct+"%", "Interview → Hire"],
+    ["Avg Time to Hire", r.avg_time_to_hire_days+" days", "From live job_offer"],
+  ]);
+  applyFilters();
+
+  // 1. Recruitment
+  kpiCards("rec-kpis", [
+    ["Applications", fmt(r.total_apps), "4 quarterly partitions"],
+    ["App → Interview", r.app_to_interview_pct+"%", fmt(r.reached_interview)+" interviewed"],
+    ["Interview → Hire", r.interview_to_hire_pct+"%", fmt(r.hired)+" hired"],
+    ["Avg Time to Hire", r.avg_time_to_hire_days+" days", "Measured from joined_at"],
+  ]);
+  bars("rec-funnel", [
+    { l:"Applied", v:Number(r.total_apps), c:"#0f172a" },
+    { l:"Shortlisted+", v:Number(r.reached_shortlist), c:"#2563eb" },
+    { l:"Interviewed+", v:Number(r.reached_interview), c:"#0d9488" },
+    { l:"Offered+", v:Number(r.reached_offer), c:"#d97706" },
+    { l:"Hired", v:Number(r.hired), c:"#059669" },
+    { l:"Rejected", v:Number(r.rejected), c:"#dc2626" },
+  ]);
+  document.getElementById("rec-cats").innerHTML = `<thead><tr><th>Category</th><th class="num">Jobs</th><th class="num">Apps</th><th class="num">Hires</th></tr></thead><tbody>` +
+    I.cat_funnel.map(c => `<tr><td>${c.job_category_code.replace(/_/g," ")}</td><td class="num">${fmt(c.jobs)}</td><td class="num">${fmt(c.total_apps)}</td><td class="num">${fmt(c.hired)}</td></tr>`).join("") + `</tbody>`;
+
+  // 2. Platform
+  kpiCards("pl-kpis", [
+    ["Registered Users", fmt(k.users), "9 RBAC roles"],
+    ["Notifications", fmt(k.notifications), "Partitioned deliveries"],
+    ["Reporting Views", fmt(k.total_views), "Zero duplicates"],
+    ["Total Live Rows", "921,836", "Measured PG19"],
+  ]);
+  document.getElementById("pl-geo").innerHTML = `<thead><tr><th>City</th><th>Country</th><th class="num">Candidates</th><th class="num">Jobs</th></tr></thead><tbody>` +
+    I.geo.map(x => `<tr><td>${x.city_name}</td><td>${x.country_code}</td><td class="num">${fmt(x.candidates)}</td><td class="num">${fmt(x.jobs)}</td></tr>`).join("") + `</tbody>`;
+  bars("pl-langs", I.languages.map(l => ({ l:`${l.language_name} (${l.native_name})`, v:Number(l.cnt), c:"#4f46e5" })));
+  document.getElementById("pl-audit").innerHTML = `<thead><tr><th>Catalog Metric</th><th class="num">Measured Value</th></tr></thead><tbody>` +
+    I.audit.map(a => `<tr><td><code>${a.metric}</code></td><td class="num"><strong>${fmt(a.value)}</strong></td></tr>`).join("") + `</tbody>`;
+
+  // 3. Finance
+  kpiCards("fin-kpis", [
+    ["Total Paid Revenue", fmtINR(f.total_revenue), "Net incl. GST"],
+    ["Subscription Revenue", fmtINR(f.subscription_revenue), "MRR base"],
+    ["Wallet Recharges", fmtINR(f.recharge_revenue), "Append-only ledger"],
+    ["Total Refunds", fmtINR(f.total_refunds), f.refund_rate_pct+"% refund rate"],
+    ["Avg Transaction Value", fmtINR(f.avg_transaction_value), f.paid_count+" paid orders"],
+    ["Failure Rate", f.failure_rate_pct+"%", f.failed_count+" failed orders"],
+  ]);
+  areaChart("fin-area", I.monthly_revenue, [
+    { k:"revenue", s:"#0f172a", f:"rgba(15,23,42,.08)" },
+    { k:"sub_rev", s:"#2563eb", f:"rgba(37,99,235,.14)" },
+    { k:"wallet_rev", s:"#059669", f:"rgba(5,150,105,.14)" }
+  ]);
+  const tx = [{l:"Paid",v:Number(f.paid_count),c:"#059669"},{l:"Failed",v:Number(f.failed_count),c:"#dc2626"},{l:"Pending",v:Number(f.pending_count),c:"#d97706"},{l:"Refunded",v:Number(f.refunded_count),c:"#6366f1"}];
+  const totTx = tx.reduce((s,x)=>s+x.v,0)||1; let acc=0; const circ=2*Math.PI*70;
+  document.getElementById("fin-donut").innerHTML = `<svg viewBox="0 0 200 200" width="210" height="210">` + tx.map(t=>{const fr=t.v/totTx;const seg=`<circle cx="100" cy="100" r="70" fill="none" stroke="${t.c}" stroke-width="26" stroke-dasharray="${fr*circ} ${circ}" stroke-dashoffset="${-acc*circ}" transform="rotate(-90 100 100)"/>`;acc+=fr;return seg;}).join("") + `<text x="100" y="105" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">${totTx} tx</text></svg><div style="margin-top:8px">${tx.map(t=>`<span style="font-size:12px;margin:0 7px"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${t.c};margin-right:4px"></i>${t.l} (${t.v})</span>`).join("")}</div>`;
+
+  // 4. Gig
+  kpiCards("gig-kpis", [
+    ["Total / Active Gigs", `${g.total_gigs} / ${g.active_gigs}`, "Short-duration projects"],
+    ["Available Workers", g.available_workers, `${(g.total_gigs/Math.max(g.available_workers,1)).toFixed(2)} gigs/worker`],
+    ["Avg Gig Value", fmtINR(g.avg_gig_value), "Fixed & rate-based"],
+    ["Reconciled Payouts", fmtINR(g.total_reconciled_payouts), `Avg Rating: ${g.avg_gig_rating}/5`],
+  ]);
+  document.getElementById("gig-table").innerHTML = `<thead><tr><th>Handoff Ref</th><th>Gig</th><th>Org</th><th>Worker</th><th class="num">Estimated</th><th class="num">Reconciled</th><th class="num">Projected</th></tr></thead><tbody>` +
+    I.gig_list.map(x => `<tr><td><code>${x.external_handoff_ref}</code></td><td>${x.gig_title}</td><td>${x.organisation_name}</td><td>${x.gig_worker_name}</td><td class="num">${fmtINR(x.estimated_amount)}</td><td class="num" style="color:#059669;font-weight:700">${fmtINR(x.total_reconciled_amount)}</td><td class="num">${fmtINR(x.projected_amount)}</td></tr>`).join("") + `</tbody>`;
+
+  // 5. Subscriptions
+  const actSubs = I.subscriptions.reduce((s,x)=>s+Number(x.active_count),0);
+  const canSubs = I.subscriptions.reduce((s,x)=>s+Number(x.cancelled_count),0);
+  const booked = I.subscriptions.reduce((s,x)=>s+Number(x.plan_revenue_booked),0);
+  kpiCards("sub-kpis", [
+    ["Active Subscriptions", actSubs, "Non-overlapping GiST"],
+    ["Booked Plan Revenue", fmtINR(booked), "Current cycle"],
+    ["Retention Rate (25→26)", ((actSubs/(actSubs+canSubs||1))*100).toFixed(1)+"%", `${canSubs} cancelled`],
+    ["Active Wallet Pool", fmtINR(k.wallet_pool), "0 variance"],
+  ]);
+  document.getElementById("sub-table").innerHTML = `<thead><tr><th>Plan</th><th class="num">Price</th><th class="num">Active</th><th class="num">Expired</th><th class="num">Cancelled</th><th class="num">Revenue Booked</th></tr></thead><tbody>` +
+    I.subscriptions.map(s => `<tr><td><code>${s.plan_code}</code></td><td class="num">${fmtINR(s.monthly_equiv_price)}</td><td class="num">${s.active_count}</td><td class="num">${s.expired_count}</td><td class="num">${s.cancelled_count}</td><td class="num"><strong>${fmtINR(s.plan_revenue_booked)}</strong></td></tr>`).join("") + `</tbody>`;
+
+  // 6. Org & HR
+  document.getElementById("hr-depts").innerHTML = `<thead><tr><th>Department</th><th class="num">Jobs</th><th class="num">Positions</th><th class="num">Open to Consultants</th></tr></thead><tbody>` +
+    I.departments.map(d => `<tr><td>${d.department}</td><td class="num">${fmt(d.job_count)}</td><td class="num">${fmt(d.total_positions)}</td><td class="num">${fmt(d.consultant_open_count)}</td></tr>`).join("") + `</tbody>`;
+  document.getElementById("hr-recs").innerHTML = `<thead><tr><th>Recruiter</th><th>Org</th><th class="num">Jobs</th><th class="num">Sourcing</th></tr></thead><tbody>` +
+    I.recruiters.map(r => `<tr><td>${r.full_name}</td><td>${r.organisation_name}</td><td class="num">${r.managed_jobs}</td><td class="num">${r.sourcing_links}</td></tr>`).join("") + `</tbody>`;
+  document.getElementById("hr-orgs").innerHTML = `<thead><tr><th>Organisation</th><th>Industry</th><th>City</th><th class="num">Jobs</th><th class="num">Applications</th><th class="num">Hires</th></tr></thead><tbody>` +
+    I.org_hiring.map(o => `<tr><td><strong>${o.organisation_name}</strong></td><td>${o.industry_name}</td><td>${o.city_name}</td><td class="num">${o.jobs}</td><td class="num">${fmt(o.applications)}</td><td class="num">${fmt(o.hires)}</td></tr>`).join("") + `</tbody>`;
+
+  // 7. Security
+  bars("sec-logins", I.security_logins.map(x => ({ l:x.outcome_code.replace(/_/g," "), v:Number(x.attempt_count), d:`${x.attempt_count} (${x.share_pct}%)`, c:x.outcome_code==="success"?"#059669":x.outcome_code==="device_limit_exceeded"?"#d97706":"#dc2626" })));
+  document.getElementById("sec-mix").innerHTML = `<thead><tr><th>Action</th><th>Outcome</th><th class="num">Count</th></tr></thead><tbody>` +
+    I.audit_actions.map(a => `<tr><td><code>${a.action_code}</code></td><td><span class="badge ${a.outcome_code}">${a.outcome_code}</span></td><td class="num">${a.cnt}</td></tr>`).join("") + `</tbody>`;
+  document.getElementById("sec-audit").innerHTML = `<thead><tr><th>Time</th><th>Role</th><th>Action</th><th>Target</th><th>Outcome</th></tr></thead><tbody>` +
+    I.audit_logs.slice(0,40).map(a => `<tr><td style="white-space:nowrap">${a.occurred_at}</td><td>${a.role_code}</td><td><code>${a.action_code}</code></td><td><code>${a.target}</code></td><td><span class="badge ${a.outcome_code}">${a.outcome_code}</span></td></tr>`).join("") + `</tbody>`;
+
+  // 8. Predictive & Advanced
+  bars("pred-qual", I.candidate_quality.map(q => ({ l:q.quality_band, v:Number(q.candidate_count), d:`${fmt(q.candidate_count)} (${q.avg_experience_years}y)`, c:"#4f46e5" })));
+  document.getElementById("pred-adv").innerHTML = `<tbody>
+    <tr><td>Revenue Leakage (Failed + Refunded)</td><td class="num"><strong>${f.failure_rate_pct}% failed / ${f.refund_rate_pct}% ref</strong></td></tr>
+    <tr><td>Marketplace Supply-Demand Ratio</td><td class="num"><strong>${(g.total_gigs/Math.max(g.available_workers,1)).toFixed(2)} gigs/worker</strong></td></tr>
+    <tr><td>Duplicate Candidate Rate (Legacy Sync)</td><td class="num"><strong>2.00% (2,000 flagged)</strong></td></tr>
+    <tr><td>Slowest Scaling Query at 10M</td><td class="num"><strong>Q02 (94.35 ms @ 100k)</strong></td></tr>
+    <tr><td>Renewal Rate (2025 → 2026 Cohort)</td><td class="num"><strong>${((actSubs/(actSubs+canSubs||1))*100).toFixed(1)}%</strong></td></tr>
+  </tbody>`;
+
+  renderUsers();
+}
+</script>
+</body>
+</html>

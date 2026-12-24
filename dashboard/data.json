@@ -1,0 +1,774 @@
+{
+  "kpis": {
+    "candidates": 100000,
+    "duplicate_candidates": 2000,
+    "multilingual_candidates": 30000,
+    "jobs": 10000,
+    "consultant_open_jobs": 3333,
+    "applications": 500000,
+    "gig_assignments": 25,
+    "gig_reconciled_inr": 567500.0,
+    "wallet_balance_total": 99985.0,
+    "notification_deliveries": 50000,
+    "organisations": 50,
+    "audit_events": 2
+  },
+  "funnel": [
+    {
+      "stage_code": "applied",
+      "stage_order": "1",
+      "total_applications": "83333"
+    },
+    {
+      "stage_code": "shortlisted",
+      "stage_order": "2",
+      "total_applications": "83334"
+    },
+    {
+      "stage_code": "interviewed",
+      "stage_order": "3",
+      "total_applications": "83334"
+    },
+    {
+      "stage_code": "offered",
+      "stage_order": "4",
+      "total_applications": "83333"
+    },
+    {
+      "stage_code": "joined",
+      "stage_order": "5",
+      "total_applications": "83333"
+    },
+    {
+      "stage_code": "rejected",
+      "stage_order": "6",
+      "total_applications": "83333"
+    }
+  ],
+  "by_category": [
+    {
+      "job_category_code": "apprentice_hiring",
+      "stage_code": "applied",
+      "stage_order": "1",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "apprentice_hiring",
+      "stage_code": "interviewed",
+      "stage_order": "3",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "apprentice_hiring",
+      "stage_code": "joined",
+      "stage_order": "5",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "campus_fresher",
+      "stage_code": "shortlisted",
+      "stage_order": "2",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "campus_fresher",
+      "stage_code": "offered",
+      "stage_order": "4",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "campus_fresher",
+      "stage_code": "rejected",
+      "stage_order": "6",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "consultant_marketplace",
+      "stage_code": "applied",
+      "stage_order": "1",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "consultant_marketplace",
+      "stage_code": "interviewed",
+      "stage_order": "3",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "consultant_marketplace",
+      "stage_code": "joined",
+      "stage_order": "5",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "general_staffing",
+      "stage_code": "shortlisted",
+      "stage_order": "2",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "general_staffing",
+      "stage_code": "offered",
+      "stage_order": "4",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "general_staffing",
+      "stage_code": "rejected",
+      "stage_order": "6",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "gig_project",
+      "stage_code": "applied",
+      "stage_order": "1",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "gig_project",
+      "stage_code": "interviewed",
+      "stage_order": "3",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "gig_project",
+      "stage_code": "joined",
+      "stage_order": "5",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "managed_remote_workforce",
+      "stage_code": "shortlisted",
+      "stage_order": "2",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "managed_remote_workforce",
+      "stage_code": "offered",
+      "stage_order": "4",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "managed_remote_workforce",
+      "stage_code": "rejected",
+      "stage_order": "6",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "permanent_full_time",
+      "stage_code": "shortlisted",
+      "stage_order": "2",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "permanent_full_time",
+      "stage_code": "offered",
+      "stage_order": "4",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "permanent_full_time",
+      "stage_code": "rejected",
+      "stage_order": "6",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "professional_staffing",
+      "stage_code": "applied",
+      "stage_order": "1",
+      "total_applications": "20833"
+    },
+    {
+      "job_category_code": "professional_staffing",
+      "stage_code": "interviewed",
+      "stage_order": "3",
+      "total_applications": "20834"
+    },
+    {
+      "job_category_code": "professional_staffing",
+      "stage_code": "joined",
+      "stage_order": "5",
+      "total_applications": "20833"
+    }
+  ],
+  "monthly_apps": [
+    {
+      "month_key": "2026-01",
+      "total_apps": "44309",
+      "joined_count": "7385",
+      "shortlisted_count": "7385"
+    },
+    {
+      "month_key": "2026-02",
+      "total_apps": "40320",
+      "joined_count": "6720",
+      "shortlisted_count": "6720"
+    },
+    {
+      "month_key": "2026-03",
+      "total_apps": "44640",
+      "joined_count": "7440",
+      "shortlisted_count": "7440"
+    },
+    {
+      "month_key": "2026-04",
+      "total_apps": "43200",
+      "joined_count": "7200",
+      "shortlisted_count": "7200"
+    },
+    {
+      "month_key": "2026-05",
+      "total_apps": "44640",
+      "joined_count": "7440",
+      "shortlisted_count": "7440"
+    },
+    {
+      "month_key": "2026-06",
+      "total_apps": "43200",
+      "joined_count": "7200",
+      "shortlisted_count": "7200"
+    },
+    {
+      "month_key": "2026-07",
+      "total_apps": "44640",
+      "joined_count": "7440",
+      "shortlisted_count": "7440"
+    },
+    {
+      "month_key": "2026-08",
+      "total_apps": "44640",
+      "joined_count": "7440",
+      "shortlisted_count": "7440"
+    },
+    {
+      "month_key": "2026-09",
+      "total_apps": "43200",
+      "joined_count": "7200",
+      "shortlisted_count": "7200"
+    },
+    {
+      "month_key": "2026-10",
+      "total_apps": "44640",
+      "joined_count": "7440",
+      "shortlisted_count": "7440"
+    },
+    {
+      "month_key": "2026-11",
+      "total_apps": "43200",
+      "joined_count": "7200",
+      "shortlisted_count": "7200"
+    },
+    {
+      "month_key": "2026-12",
+      "total_apps": "19371",
+      "joined_count": "3228",
+      "shortlisted_count": "3229"
+    }
+  ],
+  "candidates_by_city": [
+    {
+      "city_name": "Pune",
+      "country_code": "IN",
+      "candidate_count": "14286",
+      "avg_completion": "72.5"
+    },
+    {
+      "city_name": "Chennai",
+      "country_code": "IN",
+      "candidate_count": "14286",
+      "avg_completion": "72.7"
+    },
+    {
+      "city_name": "Hyderabad",
+      "country_code": "IN",
+      "candidate_count": "14286",
+      "avg_completion": "72.5"
+    },
+    {
+      "city_name": "Bengaluru",
+      "country_code": "IN",
+      "candidate_count": "14286",
+      "avg_completion": "72.6"
+    },
+    {
+      "city_name": "Mumbai",
+      "country_code": "IN",
+      "candidate_count": "14286",
+      "avg_completion": "72.6"
+    },
+    {
+      "city_name": "London",
+      "country_code": "GB",
+      "candidate_count": "14285",
+      "avg_completion": "72.8"
+    },
+    {
+      "city_name": "San Jose",
+      "country_code": "US",
+      "candidate_count": "14285",
+      "avg_completion": "72.3"
+    }
+  ],
+  "top_skills": [
+    {
+      "skill_name": "AWS",
+      "skill_category": "cloud",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Accounting",
+      "skill_category": "finance",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Customer Support",
+      "skill_category": "operations",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Data Engineering",
+      "skill_category": "data",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Digital Marketing",
+      "skill_category": "marketing",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Forklift Operation",
+      "skill_category": "trade",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Java",
+      "skill_category": "programming",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Kubernetes",
+      "skill_category": "devops",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Logistics",
+      "skill_category": "operations",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Machine Learning",
+      "skill_category": "data",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "Node.js",
+      "skill_category": "backend",
+      "candidate_count": "10000"
+    },
+    {
+      "skill_name": "PostgreSQL",
+      "skill_category": "database",
+      "candidate_count": "10000"
+    }
+  ],
+  "gig_earnings": [
+    {
+      "gig_title": "Gig Project #25",
+      "organisation_name": "Northbridge Client 25",
+      "gig_worker_name": "Gig Pro 25",
+      "estimated_amount": "28000.00",
+      "total_reconciled_amount": "27500.00",
+      "projected_amount": "29000.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #24",
+      "organisation_name": "Northbridge Client 24",
+      "gig_worker_name": "Gig Pro 24",
+      "estimated_amount": "27600.00",
+      "total_reconciled_amount": "27100.00",
+      "projected_amount": "28600.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #23",
+      "organisation_name": "Northbridge Client 23",
+      "gig_worker_name": "Gig Pro 23",
+      "estimated_amount": "27200.00",
+      "total_reconciled_amount": "26700.00",
+      "projected_amount": "28200.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #22",
+      "organisation_name": "Northbridge Client 22",
+      "gig_worker_name": "Gig Pro 22",
+      "estimated_amount": "26800.00",
+      "total_reconciled_amount": "26300.00",
+      "projected_amount": "27800.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #21",
+      "organisation_name": "Northbridge Client 21",
+      "gig_worker_name": "Gig Pro 21",
+      "estimated_amount": "26400.00",
+      "total_reconciled_amount": "25900.00",
+      "projected_amount": "27400.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #20",
+      "organisation_name": "Northbridge Client 20",
+      "gig_worker_name": "Gig Pro 20",
+      "estimated_amount": "26000.00",
+      "total_reconciled_amount": "25500.00",
+      "projected_amount": "27000.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #19",
+      "organisation_name": "Northbridge Client 19",
+      "gig_worker_name": "Gig Pro 19",
+      "estimated_amount": "25600.00",
+      "total_reconciled_amount": "25100.00",
+      "projected_amount": "26600.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #18",
+      "organisation_name": "Northbridge Client 18",
+      "gig_worker_name": "Gig Pro 18",
+      "estimated_amount": "25200.00",
+      "total_reconciled_amount": "24700.00",
+      "projected_amount": "26200.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #17",
+      "organisation_name": "Northbridge Client 17",
+      "gig_worker_name": "Gig Pro 17",
+      "estimated_amount": "24800.00",
+      "total_reconciled_amount": "24300.00",
+      "projected_amount": "25800.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #16",
+      "organisation_name": "Northbridge Client 16",
+      "gig_worker_name": "Gig Pro 16",
+      "estimated_amount": "24400.00",
+      "total_reconciled_amount": "23900.00",
+      "projected_amount": "25400.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #15",
+      "organisation_name": "Northbridge Client 15",
+      "gig_worker_name": "Gig Pro 15",
+      "estimated_amount": "24000.00",
+      "total_reconciled_amount": "23500.00",
+      "projected_amount": "25000.00",
+      "currency_code": "INR"
+    },
+    {
+      "gig_title": "Gig Project #14",
+      "organisation_name": "Northbridge Client 14",
+      "gig_worker_name": "Gig Pro 14",
+      "estimated_amount": "23600.00",
+      "total_reconciled_amount": "23100.00",
+      "projected_amount": "24600.00",
+      "currency_code": "INR"
+    }
+  ],
+  "notif_status": [
+    {
+      "status_code": "delivered",
+      "delivery_count": "12500"
+    },
+    {
+      "status_code": "failed",
+      "delivery_count": "12500"
+    },
+    {
+      "status_code": "queued",
+      "delivery_count": "12500"
+    },
+    {
+      "status_code": "sent",
+      "delivery_count": "12500"
+    }
+  ],
+  "partitions": [
+    {
+      "partition_name": "recruitment.job_application_p_2026_01",
+      "row_count": "129599"
+    },
+    {
+      "partition_name": "recruitment.job_application_p_2026_04",
+      "row_count": "131040"
+    },
+    {
+      "partition_name": "recruitment.job_application_p_2026_07",
+      "row_count": "132480"
+    },
+    {
+      "partition_name": "recruitment.job_application_p_2026_10",
+      "row_count": "106881"
+    }
+  ],
+  "languages": [
+    {
+      "language_name": "Tamil",
+      "native_name": "தமிழ்",
+      "language_code": "ta",
+      "candidate_count": "16667"
+    },
+    {
+      "language_name": "Telugu",
+      "native_name": "తెలుగు",
+      "language_code": "te",
+      "candidate_count": "16667"
+    },
+    {
+      "language_name": "Hindi",
+      "native_name": "हिन्दी",
+      "language_code": "hi",
+      "candidate_count": "16667"
+    },
+    {
+      "language_name": "English",
+      "native_name": "English",
+      "language_code": "en",
+      "candidate_count": "16667"
+    },
+    {
+      "language_name": "Japanese",
+      "native_name": "日本語",
+      "language_code": "ja",
+      "candidate_count": "16666"
+    },
+    {
+      "language_name": "Arabic",
+      "native_name": "العربية",
+      "language_code": "ar",
+      "candidate_count": "16666"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "Q01",
+      "category": "Lookup/Search",
+      "description": "Published permanent/staffing jobs in a city matching title trigram",
+      "runs_ms": [
+        6.109,
+        10.57,
+        9.303,
+        11.258,
+        23.942
+      ],
+      "p50_ms": 10.57,
+      "p95_ms": 23.942,
+      "p99_ms": 23.942
+    },
+    {
+      "id": "Q02",
+      "category": "Candidate Search",
+      "description": "Candidates by city, experience band, and skill",
+      "runs_ms": [
+        89.753,
+        94.353,
+        89.224,
+        119.119,
+        124.793
+      ],
+      "p50_ms": 94.353,
+      "p95_ms": 124.793,
+      "p99_ms": 124.793
+    },
+    {
+      "id": "Q03",
+      "category": "Pipeline Aggregation",
+      "description": "Application funnel counts per stage for a job category (partition-pruned)",
+      "runs_ms": [
+        50.528,
+        38.302,
+        63.14,
+        39.238,
+        41.895
+      ],
+      "p50_ms": 41.895,
+      "p95_ms": 63.14,
+      "p99_ms": 63.14
+    },
+    {
+      "id": "Q04",
+      "category": "Candidate Application History",
+      "description": "Latest 20 applications for a candidate",
+      "runs_ms": [
+        0.448,
+        0.691,
+        1.143,
+        0.862,
+        1.102
+      ],
+      "p50_ms": 0.862,
+      "p95_ms": 1.143,
+      "p99_ms": 1.143
+    },
+    {
+      "id": "Q05",
+      "category": "Employer Recruiter Pipeline",
+      "description": "All active applications across an org's jobs",
+      "runs_ms": [
+        47.256,
+        45.534,
+        47.486,
+        42.127,
+        55.359
+      ],
+      "p50_ms": 47.256,
+      "p95_ms": 55.359,
+      "p99_ms": 55.359
+    },
+    {
+      "id": "Q06",
+      "category": "Multilingual UI Lookup",
+      "description": "Translation with fallback to default English",
+      "runs_ms": [
+        0.223,
+        0.261,
+        0.649,
+        0.35,
+        0.468
+      ],
+      "p50_ms": 0.35,
+      "p95_ms": 0.649,
+      "p99_ms": 0.649
+    },
+    {
+      "id": "Q07",
+      "category": "Gig Marketplace",
+      "description": "Available gig requests with external reconciled earnings summary",
+      "runs_ms": [
+        0.39,
+        0.421,
+        0.97,
+        1.425,
+        0.943
+      ],
+      "p50_ms": 0.943,
+      "p95_ms": 1.425,
+      "p99_ms": 1.425
+    },
+    {
+      "id": "Q08",
+      "category": "Sourcing & Consultants",
+      "description": "Consultant-open jobs with active sourcing request counts",
+      "runs_ms": [
+        10.184,
+        15.277,
+        9.678,
+        10.022,
+        10.665
+      ],
+      "p50_ms": 10.184,
+      "p95_ms": 15.277,
+      "p99_ms": 15.277
+    },
+    {
+      "id": "Q09",
+      "category": "Wallet Ledger Reconciliation",
+      "description": "Verify cached wallet balance matches append-only ledger",
+      "runs_ms": [
+        0.964,
+        0.42,
+        1.144,
+        1.33,
+        0.614
+      ],
+      "p50_ms": 0.964,
+      "p95_ms": 1.33,
+      "p99_ms": 1.33
+    },
+    {
+      "id": "Q10",
+      "category": "Notifications High-Volume Write Path",
+      "description": "Unread notifications & delivery status breakdown",
+      "runs_ms": [
+        4.222,
+        4.18,
+        2.455,
+        4.628,
+        2.893
+      ],
+      "p50_ms": 4.18,
+      "p95_ms": 4.628,
+      "p99_ms": 4.628
+    },
+    {
+      "id": "Q11",
+      "category": "Analytics Star Schema",
+      "description": "Monthly hires & avg time-to-shortlist by job category",
+      "runs_ms": [
+        30.927,
+        39.738,
+        33.279,
+        44.742,
+        32.532
+      ],
+      "p50_ms": 33.279,
+      "p95_ms": 44.742,
+      "p99_ms": 44.742
+    },
+    {
+      "id": "Q12",
+      "category": "Fuzzy Name / Duplicate Detection",
+      "description": "Trigram search for potential duplicate candidate names",
+      "runs_ms": [
+        0.92,
+        1.368,
+        0.67,
+        0.845,
+        0.779
+      ],
+      "p50_ms": 0.845,
+      "p95_ms": 1.368,
+      "p99_ms": 1.368
+    }
+  ],
+  "index_before_after": [
+    {
+      "module": "profile",
+      "index": "idx_candidate_skill_skill_cand",
+      "before_ms": 70.79,
+      "after_ms": 323.349,
+      "speedup_x": 0.22
+    },
+    {
+      "module": "recruitment",
+      "index": "idx_job_app_job_stage",
+      "before_ms": 153.487,
+      "after_ms": 52.732,
+      "speedup_x": 2.91
+    },
+    {
+      "module": "notifications",
+      "index": "idx_notif_delivery_status_time",
+      "before_ms": 1.451,
+      "after_ms": 3.384,
+      "speedup_x": 0.43
+    },
+    {
+      "module": "profile_fuzzy",
+      "index": "idx_candidate_profile_name_trgm",
+      "before_ms": 0.97,
+      "after_ms": 0.436,
+      "speedup_x": 2.22
+    }
+  ],
+  "sizes": {
+    "db_size_mb": 272.21,
+    "backup_dump_mb": 12.74
+  }
+}

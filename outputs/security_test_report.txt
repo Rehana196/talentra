@@ -1,0 +1,15 @@
+DO
+
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  === TALENTRA SECURITY & CONSTRAINT TEST SUITE ===
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T01] Recruiter RLS hides non-assigned org jobs (count=0)
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T02] Recruiter blocked from inserting candidate_profile
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T03] Consultant RLS hides jobs closed to consultants (count=0)
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T04] Trigger rejects consultant sourcing_request on closed job
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T05] Candidate blocking enforced by RLS (blocked party sees 0 rows)
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T06] audit_log append-only trigger blocks UPDATE
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T07] wallet_ledger_entry append-only trigger blocks DELETE
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T08] GiST exclusion rejects overlapping gig_assignment for same worker
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T09] GiST exclusion rejects overlapping subscription_period
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T10] Device limit (2) rejected 3rd concurrent login & logged audit event
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  PASS [T11] Atomic wallet debit is idempotent (no double charge)
+psql:C:/Users/H.Rehana/.gemini/antigravity/scratch/talentra_db/sql/queries/security_access_tests.sql:256: NOTICE:  === ALL 11/11 SECURITY & CONSTRAINT TESTS PASSED ===

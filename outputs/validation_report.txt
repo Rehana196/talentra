@@ -1,0 +1,85 @@
+=== 1. TABLES IN PUBLIC SCHEMA (must be 0) ===
+ public_table_count 
+--------------------
+                  0
+(1 row)
+
+=== 2. TOTAL BASE TABLES & PARTITIONS BY SCHEMA ===
+  table_schema   | table_count 
+-----------------+-------------
+ admin_security  |          15
+ analytics       |          10
+ billing         |           9
+ gig_marketplace |           9
+ licensing       |           6
+ master_data     |          19
+ notifications   |          16
+ organisation    |           7
+ profile         |          16
+ recruitment     |          18
+ sourcing        |           4
+ tier3_optional  |           5
+(12 rows)
+
+=== 3. SINGULAR/SNAKE_CASE NAMING CHECK ===
+ table_schema | table_name 
+--------------+------------
+(0 rows)
+
+=== 4. PRIMARY KEY NAMING CHECK (non-id PKs, excl. dim_date.date_key) ===
+ table_schema | table_name | column_name 
+--------------+------------+-------------
+(0 rows)
+
+=== 5. SENSITIVE DATA TAG COVERAGE ===
+ tagged_columns 
+----------------
+             34
+(1 row)
+
+=== 6. SEEDED ROW COUNTS (KEY TABLES) ===
+                 entity                 | count  
+----------------------------------------+--------
+ analytics.fact_application             |  50000
+ billing.wallet_ledger_entry            |     20
+ gig_marketplace.gig_assignment         |     25
+ notifications.notification_delivery    |  50000
+ profile.candidate_profile              | 100000
+ profile.candidate_profile (duplicates) |   2000
+ profile.candidate_skill                | 200000
+ recruitment.job_application            | 500000
+ recruitment.job_requirement            |  10000
+(9 rows)
+
+=== 7. WALLET RECONCILIATION CHECK (variance must be 0 rows) ===
+ mismatched_wallets 
+--------------------
+                  0
+(1 row)
+
+=== 8. MULTILINGUAL UTF-8 CHECK ===
+ language_code | native_name 
+---------------+-------------
+ en            | English
+ hi            | हिन्दी
+ ta            | தமிழ்
+ te            | తెలుగు
+ ar            | العربية
+ ja            | 日本語
+(6 rows)
+
+ multilingual_candidates 
+-------------------------
+                   30000
+(1 row)
+
+=== 9. PARTITION DISTRIBUTION CHECK ===
+            partition_name             | row_count 
+---------------------------------------+-----------
+ recruitment.job_application_p_2026_01 |    129599
+ recruitment.job_application_p_2026_04 |    131040
+ recruitment.job_application_p_2026_07 |    132480
+ recruitment.job_application_p_2026_10 |    106881
+(4 rows)
+
+

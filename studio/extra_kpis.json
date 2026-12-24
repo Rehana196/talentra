@@ -1,0 +1,96 @@
+{
+  "interviews": [
+    {
+      "status": "completed",
+      "cnt": "400",
+      "avg_rating": "7.55",
+      "avg_duration": "45.0"
+    },
+    {
+      "status": "scheduled",
+      "cnt": "200",
+      "avg_rating": "7.45",
+      "avg_duration": "45.0"
+    }
+  ],
+  "emp_types": [
+    {
+      "type": "apprentice",
+      "jobs": "2000",
+      "openings": "8000"
+    },
+    {
+      "type": "contract",
+      "jobs": "2000",
+      "openings": "6000"
+    },
+    {
+      "type": "full_time",
+      "jobs": "2000",
+      "openings": "4000"
+    },
+    {
+      "type": "gig",
+      "jobs": "2000",
+      "openings": "10000"
+    },
+    {
+      "type": "internship",
+      "jobs": "2000",
+      "openings": "2000"
+    }
+  ],
+  "work_modes": [
+    {
+      "mode": "onsite",
+      "jobs": "3334"
+    },
+    {
+      "mode": "hybrid",
+      "jobs": "3333"
+    },
+    {
+      "mode": "remote",
+      "jobs": "3333"
+    }
+  ],
+  "org_by_type": [
+    {
+      "type": "campus",
+      "verified": "6",
+      "pending": "0"
+    },
+    {
+      "type": "employer",
+      "verified": "34",
+      "pending": "0"
+    },
+    {
+      "type": "staffing_agency",
+      "verified": "5",
+      "pending": "5"
+    }
+  ],
+  "gig_ratings": [
+    {
+      "stars": "5",
+      "cnt": "10"
+    },
+    {
+      "stars": "4",
+      "cnt": "10"
+    }
+  ],
+  "offers": [
+    {
+      "status": "extended",
+      "cnt": "175",
+      "avg_salary": "1564527"
+    },
+    {
+      "status": "joined",
+      "cnt": "175",
+      "avg_salary": "1552637"
+    }
+  ]
+}

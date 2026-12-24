@@ -1,0 +1,233 @@
+{
+  "scale": {
+    "candidates": 100000,
+    "jobs": 10000,
+    "applications": 500000,
+    "notification_deliveries": 50000,
+    "analytics_facts": 50000
+  },
+  "timings_sec": {
+    "ddl_deploy": 12.63,
+    "seed": 316.93,
+    "backup": 3.47,
+    "restore_rto": 18.62,
+    "total_pipeline": 71.9
+  },
+  "sizes": {
+    "db_size_mb": 272.21,
+    "backup_dump_mb": 12.74
+  },
+  "benchmarks": [
+    {
+      "id": "Q01",
+      "category": "Lookup/Search",
+      "description": "Published permanent/staffing jobs in a city matching title trigram",
+      "runs_ms": [
+        6.109,
+        10.57,
+        9.303,
+        11.258,
+        23.942
+      ],
+      "p50_ms": 10.57,
+      "p95_ms": 23.942,
+      "p99_ms": 23.942
+    },
+    {
+      "id": "Q02",
+      "category": "Candidate Search",
+      "description": "Candidates by city, experience band, and skill",
+      "runs_ms": [
+        89.753,
+        94.353,
+        89.224,
+        119.119,
+        124.793
+      ],
+      "p50_ms": 94.353,
+      "p95_ms": 124.793,
+      "p99_ms": 124.793
+    },
+    {
+      "id": "Q03",
+      "category": "Pipeline Aggregation",
+      "description": "Application funnel counts per stage for a job category (partition-pruned)",
+      "runs_ms": [
+        50.528,
+        38.302,
+        63.14,
+        39.238,
+        41.895
+      ],
+      "p50_ms": 41.895,
+      "p95_ms": 63.14,
+      "p99_ms": 63.14
+    },
+    {
+      "id": "Q04",
+      "category": "Candidate Application History",
+      "description": "Latest 20 applications for a candidate",
+      "runs_ms": [
+        0.448,
+        0.691,
+        1.143,
+        0.862,
+        1.102
+      ],
+      "p50_ms": 0.862,
+      "p95_ms": 1.143,
+      "p99_ms": 1.143
+    },
+    {
+      "id": "Q05",
+      "category": "Employer Recruiter Pipeline",
+      "description": "All active applications across an org's jobs",
+      "runs_ms": [
+        47.256,
+        45.534,
+        47.486,
+        42.127,
+        55.359
+      ],
+      "p50_ms": 47.256,
+      "p95_ms": 55.359,
+      "p99_ms": 55.359
+    },
+    {
+      "id": "Q06",
+      "category": "Multilingual UI Lookup",
+      "description": "Translation with fallback to default English",
+      "runs_ms": [
+        0.223,
+        0.261,
+        0.649,
+        0.35,
+        0.468
+      ],
+      "p50_ms": 0.35,
+      "p95_ms": 0.649,
+      "p99_ms": 0.649
+    },
+    {
+      "id": "Q07",
+      "category": "Gig Marketplace",
+      "description": "Available gig requests with external reconciled earnings summary",
+      "runs_ms": [
+        0.39,
+        0.421,
+        0.97,
+        1.425,
+        0.943
+      ],
+      "p50_ms": 0.943,
+      "p95_ms": 1.425,
+      "p99_ms": 1.425
+    },
+    {
+      "id": "Q08",
+      "category": "Sourcing & Consultants",
+      "description": "Consultant-open jobs with active sourcing request counts",
+      "runs_ms": [
+        10.184,
+        15.277,
+        9.678,
+        10.022,
+        10.665
+      ],
+      "p50_ms": 10.184,
+      "p95_ms": 15.277,
+      "p99_ms": 15.277
+    },
+    {
+      "id": "Q09",
+      "category": "Wallet Ledger Reconciliation",
+      "description": "Verify cached wallet balance matches append-only ledger",
+      "runs_ms": [
+        0.964,
+        0.42,
+        1.144,
+        1.33,
+        0.614
+      ],
+      "p50_ms": 0.964,
+      "p95_ms": 1.33,
+      "p99_ms": 1.33
+    },
+    {
+      "id": "Q10",
+      "category": "Notifications High-Volume Write Path",
+      "description": "Unread notifications & delivery status breakdown",
+      "runs_ms": [
+        4.222,
+        4.18,
+        2.455,
+        4.628,
+        2.893
+      ],
+      "p50_ms": 4.18,
+      "p95_ms": 4.628,
+      "p99_ms": 4.628
+    },
+    {
+      "id": "Q11",
+      "category": "Analytics Star Schema",
+      "description": "Monthly hires & avg time-to-shortlist by job category",
+      "runs_ms": [
+        30.927,
+        39.738,
+        33.279,
+        44.742,
+        32.532
+      ],
+      "p50_ms": 33.279,
+      "p95_ms": 44.742,
+      "p99_ms": 44.742
+    },
+    {
+      "id": "Q12",
+      "category": "Fuzzy Name / Duplicate Detection",
+      "description": "Trigram search for potential duplicate candidate names",
+      "runs_ms": [
+        0.92,
+        1.368,
+        0.67,
+        0.845,
+        0.779
+      ],
+      "p50_ms": 0.845,
+      "p95_ms": 1.368,
+      "p99_ms": 1.368
+    }
+  ],
+  "index_before_after": [
+    {
+      "module": "profile",
+      "index": "idx_candidate_skill_skill_cand",
+      "before_ms": 70.79,
+      "after_ms": 323.349,
+      "speedup_x": 0.22
+    },
+    {
+      "module": "recruitment",
+      "index": "idx_job_app_job_stage",
+      "before_ms": 153.487,
+      "after_ms": 52.732,
+      "speedup_x": 2.91
+    },
+    {
+      "module": "notifications",
+      "index": "idx_notif_delivery_status_time",
+      "before_ms": 1.451,
+      "after_ms": 3.384,
+      "speedup_x": 0.43
+    },
+    {
+      "module": "profile_fuzzy",
+      "index": "idx_candidate_profile_name_trgm",
+      "before_ms": 0.97,
+      "after_ms": 0.436,
+      "speedup_x": 2.22
+    }
+  ],
+  "restore_verified_rows": 500000
+}

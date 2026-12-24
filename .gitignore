@@ -1,0 +1,16 @@
+# PostgreSQL cluster data & runtime logs (never commit)
+.pgdata/
+outputs/pg_server.log
+*.log
+
+# Large binary DB dumps (generate locally via pg_dump -Fc)
+outputs/*.dump
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

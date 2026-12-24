@@ -1,0 +1,7 @@
+Database: talentra_db
+Database Size: 272.21 MB
+Dump Format: PostgreSQL custom (-Fc)
+Backup File: talentra_db_backup.dump (12.74 MB)
+Backup Duration: 3.47 s
+Restore Duration (RTO): 18.62 s
+Verification (recruitment.job_application): source=500000, restored=500000 (MATCH)

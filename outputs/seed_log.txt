@@ -1,0 +1,121 @@
+ setseed 
+---------
+ 
+(1 row)
+
+Timing is on.
+INSERT 0 6
+Time: 23.363 ms
+INSERT 0 5
+Time: 15.059 ms
+INSERT 0 4
+Time: 19.595 ms
+INSERT 0 6
+Time: 25.705 ms
+INSERT 0 7
+Time: 21.517 ms
+INSERT 0 53
+Time: 14.484 ms
+INSERT 0 165
+Time: 31.287 ms
+INSERT 0 5
+Time: 11.030 ms
+INSERT 0 8
+Time: 23.087 ms
+INSERT 0 20
+Time: 26.317 ms
+INSERT 0 5
+Time: 12.907 ms
+INSERT 0 6
+Time: 14.510 ms
+INSERT 0 8
+Time: 11.021 ms
+INSERT 0 5
+Time: 15.925 ms
+INSERT 0 3
+Time: 11.176 ms
+INSERT 0 8
+Time: 11.312 ms
+INSERT 0 6
+Time: 14.522 ms
+INSERT 0 5
+Time: 13.733 ms
+INSERT 0 9
+Time: 11.178 ms
+INSERT 0 6
+Time: 12.825 ms
+INSERT 0 20
+Time: 32.250 ms
+INSERT 0 50
+Time: 33.423 ms
+INSERT 0 50
+Time: 22.765 ms
+INSERT 0 50
+Time: 15.270 ms
+INSERT 0 200
+Time: 43.779 ms
+INSERT 0 200
+Time: 54.255 ms
+INSERT 0 40
+Time: 40.600 ms
+INSERT 0 100000
+Time: 34474.072 ms (00:34.474)
+INSERT 0 200000
+Time: 30432.588 ms (00:30.433)
+INSERT 0 10000
+Time: 4480.652 ms (00:04.481)
+INSERT 0 500000
+Time: 236995.087 ms (03:56.995)
+INSERT 0 30
+Time: 8.994 ms
+INSERT 0 50
+Time: 17.241 ms
+INSERT 0 25
+Time: 12.996 ms
+INSERT 0 25
+Time: 11.350 ms
+INSERT 0 25
+Time: 7.244 ms
+INSERT 0 20
+Time: 5.265 ms
+INSERT 0 20
+Time: 4.155 ms
+INSERT 0 40
+Time: 8.143 ms
+INSERT 0 15
+Time: 6.748 ms
+INSERT 0 200
+Time: 38.831 ms
+INSERT 0 3
+Time: 4.194 ms
+INSERT 0 20
+Time: 6.784 ms
+INSERT 0 20
+Time: 5.831 ms
+INSERT 0 20
+Time: 6.366 ms
+INSERT 0 1
+Time: 5.608 ms
+INSERT 0 1
+Time: 6.768 ms
+INSERT 0 10000
+Time: 408.319 ms
+INSERT 0 50000
+Time: 3993.708 ms (00:03.994)
+INSERT 0 365
+Time: 12.862 ms
+INSERT 0 8
+Time: 6.372 ms
+INSERT 0 50
+Time: 4.991 ms
+INSERT 0 7
+Time: 4.258 ms
+INSERT 0 50000
+Time: 1162.768 ms (00:01.163)
+INSERT 0 3
+Time: 4.564 ms
+REFRESH MATERIALIZED VIEW
+Time: 1332.426 ms (00:01.332)
+ANALYZE
+Time: 2595.227 ms (00:02.595)
+
